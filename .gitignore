@@ -1,0 +1,12 @@
+# IDE
+.idea/
+.DS_Store
+
+# Agent runtime folders; only the pointer file is tracked
+.claude/*
+!.claude/CLAUDE.md
+
+# Settings and secrets: only the template is tracked
+.env
+.env.*
+!.env.template
