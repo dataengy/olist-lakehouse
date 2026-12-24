@@ -1,0 +1,12 @@
+[submodule "setups/yandex-cloud"]
+	path = setups/yandex-cloud
+	url = ../olist-lakehouse-yandex-cloud
+[submodule "setups/dagster-clickhouse"]
+	path = setups/dagster-clickhouse
+	url = ../olist-lakehouse-dagster-clickhouse
+[submodule "setups/gcp"]
+	path = setups/gcp
+	url = ../olist-lakehouse-gcp
+[submodule "setups/databricks-fe"]
+	path = setups/databricks-fe
+	url = ../olist-lakehouse-databricks-fe
