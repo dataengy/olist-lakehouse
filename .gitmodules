@@ -24,3 +24,13 @@
 	url = https://github.com/dataengy/olist-lakehouse-databricks-fe.git
 	# GSMC: ~/gi/@dataengy/olist-lakehouse-databricks-fe
 	# url = ../olist-lakehouse-databricks-fe
+[submodule "setups/sqlmesh-kestra-starrocks"]
+	path = setups/sqlmesh-kestra-starrocks
+	url = https://github.com/dataengy/olist-lakehouse-sqlmesh-kestra-starrocks.git
+	# GSMC: ~/gi/@dataengy/olist-lakehouse-sqlmesh-kestra-starrocks
+	# url = ../olist-lakehouse-sqlmesh-kestra-starrocks
+[submodule "setups/dbt2-gcp-duckdb"]
+	path = setups/dbt2-gcp-duckdb
+	url = https://github.com/dataengy/olist-lakehouse-dbt2-gcp-duckdb.git
+	# GSMC: ~/gi/@dataengy/olist-lakehouse-dbt2-gcp-duckdb
+	# url = ../olist-lakehouse-dbt2-gcp-duckdb
