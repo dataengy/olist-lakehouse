@@ -34,3 +34,8 @@
 	url = https://github.com/dataengy/olist-lakehouse-dbt2-gcp-duckdb.git
 	# GSMC: ~/gi/@dataengy/olist-lakehouse-dbt2-gcp-duckdb
 	# url = ../olist-lakehouse-dbt2-gcp-duckdb
+[submodule "core"]
+	path = core
+	url = https://github.com/dataengy/olist-lakehouse-core.git
+	# GSMC: ~/gi/@dataengy/olist-lakehouse-core
+	# url = ../olist-lakehouse-core
