@@ -1,12 +1,26 @@
+# Canonical remotes are the public dataengy GitHub repositories, so a fresh clone initialises as is.
+# Each entry also keeps, commented out, the local sibling clone of the submodule (GSMC):
+# the parent and the setup repositories checked out side by side, here under ~/gi/@dataengy/.
+# Leave these lines commented. To work against local clones on one machine without editing
+# this file, follow docs/runbooks/submodules.md ("Use local clones").
+
 [submodule "setups/yandex-cloud"]
 	path = setups/yandex-cloud
-	url = ../olist-lakehouse-yandex-cloud
+	url = https://github.com/dataengy/olist-lakehouse-yandex-cloud.git
+	# GSMC: ~/gi/@dataengy/olist-lakehouse-yandex-cloud
+	# url = ../olist-lakehouse-yandex-cloud
 [submodule "setups/dagster-clickhouse"]
 	path = setups/dagster-clickhouse
-	url = ../olist-lakehouse-dagster-clickhouse
+	url = https://github.com/dataengy/olist-lakehouse-dagster-clickhouse.git
+	# GSMC: ~/gi/@dataengy/olist-lakehouse-dagster-clickhouse
+	# url = ../olist-lakehouse-dagster-clickhouse
 [submodule "setups/gcp"]
 	path = setups/gcp
-	url = ../olist-lakehouse-gcp
+	url = https://github.com/dataengy/olist-lakehouse-gcp.git
+	# GSMC: ~/gi/@dataengy/olist-lakehouse-gcp
+	# url = ../olist-lakehouse-gcp
 [submodule "setups/databricks-fe"]
 	path = setups/databricks-fe
-	url = ../olist-lakehouse-databricks-fe
+	url = https://github.com/dataengy/olist-lakehouse-databricks-fe.git
+	# GSMC: ~/gi/@dataengy/olist-lakehouse-databricks-fe
+	# url = ../olist-lakehouse-databricks-fe
