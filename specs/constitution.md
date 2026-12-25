@@ -13,8 +13,8 @@ openly and explains why. Changing a principle takes an ADR.
 1. **Spec before code.** No code, Compose file or infrastructure without an approved spec
    ([`specs/README.md`](README.md)).
 2. **One core, N setups.** Whatever does not depend on a stack (the data model, transformations,
-   contracts, metric definitions) is defined once. A setup only adapts it to its stack. Where the
-   core lives is open: [question 1](../docs/OPEN-QUESTIONS.md).
+   contracts, metric definitions) is defined once, in the shared core repository
+   ([ADR-0009](../docs/adr/ADR-0009-shared-core-repository.md)). A setup only adapts it to its stack.
 3. **Every setup runs alone.** A setup repository cloned by itself starts with its own `make run`;
    it never needs the parent checked out.
 4. **Constrained hardware first.** Local components start independently through Compose profiles.

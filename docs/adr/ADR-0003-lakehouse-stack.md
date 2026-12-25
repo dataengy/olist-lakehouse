@@ -2,8 +2,9 @@
 
 # ADR-0003. Lakehouse stack: Kafka-API ingestion, Iceberg on Spark, ClickHouse for serving
 
-- Status: accepted for the technologies; layer names, catalog and storage are open
+- Status: accepted for the technologies; catalog and storage are open
 - Date: 2026-12-25 (records the README)
+- Later: the layer names are fixed by [ADR-0009](ADR-0009-shared-core-repository.md); the text counts the four setups that existed when it was written
 
 ## Context
 
@@ -36,9 +37,9 @@ technologies; this record explains how they fit and what is still undecided.
 ## Open points
 
 - Iceberg catalog and storage in the local core: [question 7](../OPEN-QUESTIONS.md).
-- Layer names and the engine that runs dbt: [question 8](../OPEN-QUESTIONS.md).
+- ~~Layer names and the engine that runs dbt~~: closed by [ADR-0009](ADR-0009-shared-core-repository.md).
 - What the events are: [question 5](../OPEN-QUESTIONS.md); Kafka next to Redpanda: [question 6](../OPEN-QUESTIONS.md).
 
-Views: [data path](../architecture/diagrams.md#mental-model-the-data-path), [layers](../architecture/data-model.md#layers-proposed).
+Views: [data path](../architecture/diagrams.md#mental-model-the-data-path), [layers](../architecture/data-model.md#layers).
 
 **EN** | [RU](ADR-0003-lakehouse-stack.ru.md)

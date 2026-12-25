@@ -11,13 +11,14 @@
 | Пункт | Содержание | Спецификация | Статус |
 |---|---|---|---|
 | Базовая линия | Процесс SDD, конституция, архитектура, представления C4, ADR, runbooks, документация EN/RU в родителе и четырёх сетапах | [000](../specs/000-docs-and-architecture/spec.ru.md) | in review (2026-12-25) |
-| Гигиена репозиториев | Ветка `main` родителя и первый push, remote у локальных клонов, правила игнорирования в сетапах | отложенные задачи [000](../specs/000-docs-and-architecture/tasks.md) | todo |
+| Продолжение | Общее ядро и шесть сетапов в документации, ADR-0009 и ADR-0010, `scripts/docs_check.py` | [000](../specs/000-docs-and-architecture/spec.ru.md), T900 | in review (2026-12-25) |
+| Гигиена репозиториев | Remote у локальных клонов, правила игнорирования в сетапах; сам родитель на GitHub с pull request 1 | отложенные задачи [000](../specs/000-docs-and-architecture/tasks.md) | wip |
 
 ## M1 — Локальное ядро: первый запускаемый профиль
 
 | Пункт | Содержание | Спецификация | Статус |
 |---|---|---|---|
-| Общее ядро | Решить, где живёт независимое от стека ядро и как сетапы его получают ([вопрос 1](OPEN-QUESTIONS.ru.md)) | предстоит написать | todo |
+| Общее ядро | Контракт сырых таблиц, сверка CSV, dbt-пакет со слоями core и marts ([ADR-0009](adr/ADR-0009-shared-core-repository.ru.md)) | `core/001`, написана после кода | in review (2026-12-25) |
 | Оболочка проекта | `Makefile`, `Justfile`, `.env.template`, `make init / doctor / run` | [001](../specs/001-local-core-profiles/spec.ru.md) | todo |
 | Первый профиль | Самый короткий сквозной путь со страницей запуска | [001](../specs/001-local-core-profiles/spec.ru.md), S1–S3 | todo |
 
@@ -34,9 +35,12 @@
 
 | Пункт | Содержание | Спецификация | Статус |
 |---|---|---|---|
-| dagster-clickhouse | Самостоятельное развёртывание Dagster | `dagster-clickhouse/001` | todo |
+| dagster-clickhouse | Самостоятельное развёртывание Dagster; пакетный путь работает | `dagster-clickhouse/001` | wip |
+| dagster-clickhouse: ingest | Postgres как источник, пакетная загрузка и захват изменений (CDC) в ClickHouse | `dagster-clickhouse/002` | todo |
 | yandex-cloud | Самостоятельное развёртывание в Yandex Cloud | `yandex-cloud/001` | todo |
-| gcp | Самостоятельное развёртывание в GCP | `gcp/001` | todo |
+| gcp | Самостоятельное развёртывание в GCP; первый код ещё не в `main` | `gcp/001` | wip |
 | databricks-fe | Сетап на Databricks Free Edition | `databricks-fe/001` | todo |
+| sqlmesh-kestra-starrocks | Kestra, SQLMesh и StarRocks поверх Iceberg ([ADR-0010](adr/ADR-0010-kestra-and-sqlmesh.ru.md), предложение) | `sqlmesh-kestra-starrocks/001` | todo |
+| dbt2-gcp-duckdb | dbt 2.0 и DuckDB в GCP | `dbt2-gcp-duckdb/001` | todo |
 
 [EN](ROADMAP.md) | **RU**

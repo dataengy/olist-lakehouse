@@ -52,8 +52,8 @@ Templates: [`_templates/spec.md`](_templates/spec.md), [`_templates/plan.md`](_t
    and C4 views it relies on.
 8. Languages: this file, the constitution and every `spec.md` have a Russian twin
    ([ADR-0007](../docs/adr/ADR-0007-bilingual-docs.md)); `plan.md`, `tasks.md` and the templates are English only.
-9. `specs/` holds feature specifications. The singular `spec/` is reserved for machine-readable
-   standards (data contracts, the semantic model) and will arrive with its own spec.
+9. `specs/` holds feature specifications. Data contracts live in `contracts/` of the shared core
+   ([ADR-0009](../docs/adr/ADR-0009-shared-core-repository.md)); the place of the semantic model is decided with its own spec.
 
 ## Index
 
@@ -62,10 +62,13 @@ Templates: [`_templates/spec.md`](_templates/spec.md), [`_templates/plan.md`](_t
 | 000 | [Documentation and architecture baseline](000-docs-and-architecture/spec.md) | in review |
 | 001 | [Local core profiles](001-local-core-profiles/spec.md) | draft |
 
+The [shared core](https://github.com/dataengy/olist-lakehouse-core) has `specs/001-shared-core/spec.md`, referenced as `core/001`.
 Setup repositories keep their own specs; each has a draft `specs/001-<setup>-deployment/spec.md`:
 [dagster-clickhouse](https://github.com/dataengy/olist-lakehouse-dagster-clickhouse),
 [yandex-cloud](https://github.com/dataengy/olist-lakehouse-yandex-cloud),
 [gcp](https://github.com/dataengy/olist-lakehouse-gcp),
-[databricks-fe](https://github.com/dataengy/olist-lakehouse-databricks-fe).
+[databricks-fe](https://github.com/dataengy/olist-lakehouse-databricks-fe),
+[sqlmesh-kestra-starrocks](https://github.com/dataengy/olist-lakehouse-sqlmesh-kestra-starrocks),
+[dbt2-gcp-duckdb](https://github.com/dataengy/olist-lakehouse-dbt2-gcp-duckdb).
 
 **EN** | [RU](README.ru.md)

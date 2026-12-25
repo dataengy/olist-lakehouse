@@ -4,6 +4,21 @@
 
 One entry per finished spec, newest first.
 
+## 000 — Follow-up: shared core, six setups, documentation check (2026-12-25, in review)
+
+- [ADR-0009](adr/ADR-0009-shared-core-repository.md), accepted: the shared core is the repository
+  `olist-lakehouse-core`, attached as `core/`; layers raw, core, marts. Questions 1 and 8 are closed.
+- [ADR-0010](adr/ADR-0010-kestra-and-sqlmesh.md), proposed: Kestra and SQLMesh in one setup.
+- [ADR-0005](adr/ADR-0005-semantic-layer-and-bi.md), still proposed: MetricFlow does not list ClickHouse.
+- `scripts/docs_check.py` with tests: twins, switchers, Mermaid blocks, links and open tasks, in the parent
+  and in every checked-out submodule (task T900).
+- Architecture, runbooks and the roadmap follow what exists: the core, the batch path of dagster-clickhouse, six setups.
+- Core: README in both languages and spec `core/001`. dagster-clickhouse: documents of the running batch path,
+  draft spec 002 for the ingest. Architecture, runbook and draft spec for the two new setups.
+- **Checked:** the tests of the core (4) and of dagster-clickhouse (2) pass. The full load into ClickHouse was
+  **not repeated** for this entry; the code of gcp was never run on GCP.
+- **Out of order:** the code of the core and of dagster-clickhouse came before its specs.
+
 ## 000 — Documentation and architecture baseline (2026-12-25, in review)
 
 - Spec-Driven Development: [`specs/README.md`](../specs/README.md), the [constitution](../specs/constitution.md),

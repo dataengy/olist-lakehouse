@@ -2,16 +2,20 @@
 
 # Runbook: local development
 
-There is nothing to run yet. This page says what works today and what the commands will be once
-[spec 001](../../specs/001-local-core-profiles/spec.md) is delivered.
+The parent has no runnable profile yet. This page says what works today and what the commands will be
+once [spec 001](../../specs/001-local-core-profiles/spec.md) is delivered.
 
 ## Works today
 
 ```bash
 git clone --recurse-submodules https://github.com/dataengy/olist-lakehouse.git
 cd olist-lakehouse
-git submodule status          # four setups at their pinned commits
+git submodule status          # the core and six setups at their pinned commits
+python3 scripts/docs_check.py # twins, switchers, links; standard library only
+make -C core init test        # tests of the shared core on DuckDB; needs just and uv
 ```
+
+The setup that runs: [dagster-clickhouse](https://github.com/dataengy/olist-lakehouse-dagster-clickhouse#quick-start).
 
 Reading order: the [README](../../README.md), the [architecture overview](../architecture/overview.md),
 the [open questions](../OPEN-QUESTIONS.md), then [`specs/`](../../specs/README.md).

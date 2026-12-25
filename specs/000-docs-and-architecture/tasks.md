@@ -59,9 +59,9 @@
 
 Found by the review, outside this spec. Each needs the owner's decision or its own spec.
 
-- T900 Automate the twin and link checks as `just docs-check`. Deferred: no `Justfile` yet; belongs to spec 001.
+- T900 Done on 2026-12-25 as `scripts/docs_check.py`. The `just docs-check` recipe is still deferred: no `Justfile` yet; belongs to spec 001.
 - T901 Render-check the Mermaid diagrams on GitHub. Deferred until the push: every diagram passes the Mermaid 12.4.1 parser (run by hand on 2026-12-25), but a headless browser could not run locally.
-- T902 Give the parent repository its `main` branch and push it; the GitHub repository is empty. Deferred: needs the owner's confirmation.
+- T902 Done on 2026-12-25: the parent has its `main` branch on GitHub (pull request 1).
 - T903 Add the GitHub `origin` remote to the four local setup clones; they have none although their commits are on GitHub. Deferred: outside this worktree.
 - T904 Add `.gitignore` to the setup repositories (`.idea/` is untracked in each). Deferred: a parallel task works in two of them.
 - T905 Remove or repurpose the second, empty local clone of the parent that points at the same GitHub repository. Deferred: the owner's call.

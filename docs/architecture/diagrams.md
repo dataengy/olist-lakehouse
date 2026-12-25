@@ -4,23 +4,26 @@
 
 General views that fit inside a document: mental models, data flows, activities, one sequence and
 one lifecycle. The larger C4 views live in [`c4/`](c4/README.md); the source data model with its
-ERD is in [`data-model.md`](data-model.md). Everything shown is *planned*: none of it is built yet.
+ERD is in [`data-model.md`](data-model.md). Everything shown is *planned* except the shared core and the
+batch path of the dagster-clickhouse setup, which exist ([overview](overview.md#what-exists-today)).
 
 ## Mental model: one core, N setups
 
 ```mermaid
 flowchart TB
-    subgraph core["Stack-independent core (location open, question 1)"]
-        dm["Data model and transformations"]
-        ct["Data contracts"]
-        sm["Metric definitions"]
-        ds["Dataset access and event replay"]
+    subgraph core["Shared core: olist-lakehouse-core, submodule core/"]
+        ct["Data contract of the raw tables"]
+        ds["CSV check against the contract"]
+        dm["dbt package: core and marts"]
+        sm["Metric definitions (planned)"]
     end
     core --> lc["Local core<br/>Compose profiles in the parent"]
     core --> s1["setups/dagster-clickhouse"]
     core --> s2["setups/yandex-cloud"]
     core --> s3["setups/gcp"]
     core --> s4["setups/databricks-fe"]
+    core --> s5["setups/sqlmesh-kestra-starrocks"]
+    core --> s6["setups/dbt2-gcp-duckdb"]
 ```
 
 ## Mental model: the data path
@@ -205,7 +208,7 @@ sequenceDiagram
     S->>I: write raw tables
     O->>D: build models, run tests
     D->>I: build core and mart tables
-    Note over D,I: the engine that runs dbt is open (question 8)
+    Note over D,I: the plan of spec 001 names the engine that runs dbt
     O->>C: load the marts
     E->>B: open the dashboard
     B->>C: query the marts

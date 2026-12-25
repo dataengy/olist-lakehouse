@@ -5,24 +5,27 @@
 Общие представления, которые помещаются внутри документа: ментальные модели, потоки данных,
 активности, одна последовательность и один жизненный цикл. Большие представления C4 лежат в
 [`c4/`](c4/README.ru.md); модель исходных данных с ERD — в [`data-model.ru.md`](data-model.ru.md).
-Всё показанное — *план*: ничего из этого ещё не построено.
+Всё показанное — *план*, кроме общего ядра и пакетного пути сетапа dagster-clickhouse: они уже есть
+([обзор](overview.ru.md#что-уже-есть)).
 Подписи внутри схем оставлены английскими: это имена компонентов и команд.
 
 ## Ментальная модель: одно ядро — N сетапов
 
 ```mermaid
 flowchart TB
-    subgraph core["Stack-independent core (location open, question 1)"]
-        dm["Data model and transformations"]
-        ct["Data contracts"]
-        sm["Metric definitions"]
-        ds["Dataset access and event replay"]
+    subgraph core["Shared core: olist-lakehouse-core, submodule core/"]
+        ct["Data contract of the raw tables"]
+        ds["CSV check against the contract"]
+        dm["dbt package: core and marts"]
+        sm["Metric definitions (planned)"]
     end
     core --> lc["Local core<br/>Compose profiles in the parent"]
     core --> s1["setups/dagster-clickhouse"]
     core --> s2["setups/yandex-cloud"]
     core --> s3["setups/gcp"]
     core --> s4["setups/databricks-fe"]
+    core --> s5["setups/sqlmesh-kestra-starrocks"]
+    core --> s6["setups/dbt2-gcp-duckdb"]
 ```
 
 ## Ментальная модель: путь данных
@@ -207,7 +210,7 @@ sequenceDiagram
     S->>I: write raw tables
     O->>D: build models, run tests
     D->>I: build core and mart tables
-    Note over D,I: the engine that runs dbt is open (question 8)
+    Note over D,I: the plan of spec 001 names the engine that runs dbt
     O->>C: load the marts
     E->>B: open the dashboard
     B->>C: query the marts

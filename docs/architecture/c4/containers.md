@@ -54,7 +54,7 @@ C4Container
 | Semantic layer | semantic | [ADR-0005](../../adr/ADR-0005-semantic-layer-and-bi.md) |
 | Data contracts | quality | [ADR-0006](../../adr/ADR-0006-data-contracts-odcs.md) |
 
-Which engine runs dbt, and therefore how dbt reaches the Iceberg tables and ClickHouse, is open
-([question 8](../../OPEN-QUESTIONS.md)); the two "Builds" relations show the intent, not the mechanism.
+The models come from the shared core ([ADR-0009](../../adr/ADR-0009-shared-core-repository.md)). Which engine runs dbt here,
+and therefore how dbt reaches the Iceberg tables and ClickHouse, is named in the plan of spec 001; the two "Builds" relations show the intent, not the mechanism.
 
 **EN** | [RU](containers.ru.md)
