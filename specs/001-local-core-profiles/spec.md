@@ -81,11 +81,11 @@ with dashboards in Metabase, so that the semantic layers can be compared on the 
 - **FR-007** The dataset is not stored in git; the documentation says how to obtain it.
   [NEEDS CLARIFICATION: the source, the way to obtain it and its licence; question 2]
 - **FR-008** The stack-independent parts are usable by the setup repositories without the parent
-  checked out. [NEEDS CLARIFICATION: where the shared core lives; question 1]
+  checked out: they come from the shared core repository (ADR-0009).
 - **FR-009** The Iceberg catalog and storage of the local core are named in the plan.
   [NEEDS CLARIFICATION: question 7]
-- **FR-010** The layer names and the engine that runs dbt are fixed by an ADR before the first model.
-  [NEEDS CLARIFICATION: question 8]
+- **FR-010** The local core uses the layers raw, core and marts and the dbt package of the shared core
+  (ADR-0009). The plan names the engine that runs dbt.
 
 ## Out of scope
 
@@ -95,8 +95,8 @@ with dashboards in Metabase, so that the semantic layers can be compared on the 
 
 ## Open questions
 
-Questions 1 to 9 of [`docs/OPEN-QUESTIONS.md`](../../docs/OPEN-QUESTIONS.md). Question 1 blocks the
-plan of this spec; the others have defaults.
+Questions 2 to 7 and 9 of [`docs/OPEN-QUESTIONS.md`](../../docs/OPEN-QUESTIONS.md). Question 7 has no default:
+the plan of this spec decides it. The others have defaults.
 
 ## Done when
 

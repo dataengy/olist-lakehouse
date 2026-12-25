@@ -55,7 +55,7 @@ C4Container
 | Semantic layer | семантика | [ADR-0005](../../adr/ADR-0005-semantic-layer-and-bi.ru.md) |
 | Data contracts | качество | [ADR-0006](../../adr/ADR-0006-data-contracts-odcs.ru.md) |
 
-На каком движке работает dbt и, значит, как dbt добирается до таблиц Iceberg и до ClickHouse —
-открытый вопрос ([вопрос 8](../../OPEN-QUESTIONS.ru.md)); две связи «Builds» показывают намерение, а не механизм.
+Модели приходят из общего ядра ([ADR-0009](../../adr/ADR-0009-shared-core-repository.ru.md)). На каком движке здесь работает dbt и,
+значит, как он добирается до таблиц Iceberg и до ClickHouse, назовёт план спецификации 001; две связи «Builds» показывают намерение, а не механизм.
 
 [EN](containers.md) | **RU**

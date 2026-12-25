@@ -4,7 +4,7 @@
 
 The contract for every coding agent in this repository. Links start at the repository root because
 the file is read from two places: the root `AGENTS.md` is a symlink to this file.
-The setup repositories under [`setups/`](/setups) follow the same rules.
+The shared core in [`core/`](/core) and the setup repositories under [`setups/`](/setups) follow the same rules.
 
 ## Read first
 
@@ -21,13 +21,14 @@ The setup repositories under [`setups/`](/setups) follow the same rules.
 3. **Two languages.** Every paired Markdown file (`README.md`, `docs/**`, `specs/README.md`, the
    constitution, every `spec.md`, this file) has a Russian twin `<name>.ru.md`, changed in the same
    commit, with an `EN | RU` switcher at the top and at the end. English only: `plan.md`,
-   `tasks.md`, templates, [`.ai/CLAUDE.md`](/.ai/CLAUDE.md), `.claude/CLAUDE.md`.
+   `tasks.md`, templates, [`.ai/CLAUDE.md`](/.ai/CLAUDE.md), `.claude/CLAUDE.md`. Before a commit run
+   `python3 scripts/docs_check.py`.
 4. **Diagrams** are Mermaid inside Markdown. Parts that are not built are marked *planned*.
    Labels stay English in both twins.
 5. **Decisions** that outlive a feature are ADRs in [`docs/adr/`](/docs/adr/README.md). Numbers are
    never reused; an accepted ADR is superseded, not rewritten.
-6. **Submodules.** Each setup is its own repository: commit and push inside the setup first, then
-   bump the pin in the parent ([runbook](/docs/runbooks/submodules.md)). Never point `.gitmodules` at local clones.
+6. **Submodules.** The core and each setup are their own repositories: commit and push there first, then
+   bump the pin in every consumer ([runbook](/docs/runbooks/submodules.md)). Never point `.gitmodules` at local clones.
 7. **Configuration** comes from `.env` files only, without defaults in code. Secrets and data are never committed.
 8. **Git.** Feature branches, Conventional Commits with the spec number as the scope
    (`feat(001): …`), `main` only through a pull request.

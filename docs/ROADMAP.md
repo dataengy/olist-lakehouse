@@ -11,13 +11,14 @@ confirms it ([question 10](OPEN-QUESTIONS.md)).
 | Item | Content | Spec | Status |
 |---|---|---|---|
 | Baseline | SDD process, constitution, architecture, C4 views, ADRs, runbooks, EN/RU documentation in the parent and the four setups | [000](../specs/000-docs-and-architecture/spec.md) | in review (2026-12-25) |
-| Repository hygiene | Parent `main` branch and first push, remotes of the local clones, ignore rules in the setups | deferred tasks of [000](../specs/000-docs-and-architecture/tasks.md) | todo |
+| Follow-up | Shared core and six setups in the documentation, ADR-0009 and ADR-0010, `scripts/docs_check.py` | [000](../specs/000-docs-and-architecture/spec.md), T900 | in review (2026-12-25) |
+| Repository hygiene | Remotes of the local clones, ignore rules in the setups; the parent is on GitHub since pull request 1 | deferred tasks of [000](../specs/000-docs-and-architecture/tasks.md) | wip |
 
 ## M1 — Local core: first runnable profile
 
 | Item | Content | Spec | Status |
 |---|---|---|---|
-| Shared core | Decide where the stack-independent core lives and how setups consume it ([question 1](OPEN-QUESTIONS.md)) | to be written | todo |
+| Shared core | Contract of the raw tables, CSV check, dbt package with the core and mart layers ([ADR-0009](adr/ADR-0009-shared-core-repository.md)) | `core/001`, written after the code | in review (2026-12-25) |
 | Project shell | `Makefile`, `Justfile`, `.env.template`, `make init / doctor / run` | [001](../specs/001-local-core-profiles/spec.md) | todo |
 | First profile | Smallest end-to-end path with the run page | [001](../specs/001-local-core-profiles/spec.md), S1–S3 | todo |
 
@@ -34,9 +35,12 @@ confirms it ([question 10](OPEN-QUESTIONS.md)).
 
 | Item | Content | Spec | Status |
 |---|---|---|---|
-| dagster-clickhouse | Standalone Dagster deployment | `dagster-clickhouse/001` | todo |
+| dagster-clickhouse | Standalone Dagster deployment; the batch path runs | `dagster-clickhouse/001` | wip |
+| dagster-clickhouse: ingest | Postgres as the source, batch load and change data capture into ClickHouse | `dagster-clickhouse/002` | todo |
 | yandex-cloud | Standalone Yandex Cloud deployment | `yandex-cloud/001` | todo |
-| gcp | Standalone GCP deployment | `gcp/001` | todo |
+| gcp | Standalone GCP deployment; the first code is not on `main` | `gcp/001` | wip |
 | databricks-fe | Databricks Free Edition setup | `databricks-fe/001` | todo |
+| sqlmesh-kestra-starrocks | Kestra, SQLMesh and StarRocks over Iceberg ([ADR-0010](adr/ADR-0010-kestra-and-sqlmesh.md), proposed) | `sqlmesh-kestra-starrocks/001` | todo |
+| dbt2-gcp-duckdb | dbt 2.0 and DuckDB on GCP | `dbt2-gcp-duckdb/001` | todo |
 
 **EN** | [RU](ROADMAP.ru.md)

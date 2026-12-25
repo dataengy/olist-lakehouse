@@ -4,6 +4,7 @@
 
 - Status: accepted
 - Date: 2026-12-25 (records the README)
+- Later: [ADR-0009](ADR-0009-shared-core-repository.md) puts the contracts into the shared core; the first one covers the raw tables
 
 ## Context
 
@@ -27,7 +28,7 @@ contains, "the same path" cannot be checked: each setup would be correct by its 
 ## Open points
 
 - The ODCS version and the checking tool are fixed by the spec that introduces the contracts.
-- Where the contract files live follows from [question 1](../OPEN-QUESTIONS.md); the directory name
-  `spec/` is reserved for them ([`specs/README.md`](../../specs/README.md), rule 9).
+- ~~Where the contract files live~~: in `contracts/` of the shared core, in ODCS 3.2.0. No separate
+  checking tool is chosen: the core compares CSV headers with the contract, the dbt tests check the keys.
 
 **EN** | [RU](ADR-0006-data-contracts-odcs.ru.md)

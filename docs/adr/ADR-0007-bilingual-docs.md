@@ -29,7 +29,7 @@ chose the second pattern.
 
 - Plus: the public face of the project is English; Russian readers lose nothing.
 - Minus: every change is written twice. A missing or stale twin is a defect.
-- Minus: until the check is automated, twins are verified by a script run by hand
-  ([tasks of spec 000](../../specs/000-docs-and-architecture/tasks.md), T900).
+- `python3 scripts/docs_check.py` in the parent checks the twins, the switchers and the links of the parent
+  and of every checked-out submodule. It is run by hand; there is no CI yet.
 
 **EN** | [RU](ADR-0007-bilingual-docs.ru.md)

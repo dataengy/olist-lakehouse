@@ -2,16 +2,20 @@
 
 # Runbook: локальная разработка
 
-Запускать пока нечего. На этой странице — что работает сегодня и какими будут команды, когда
-будет выполнена [спецификация 001](../../specs/001-local-core-profiles/spec.ru.md).
+Запускаемых профилей в родителе пока нет. На этой странице — что работает сегодня и какими будут
+команды, когда будет выполнена [спецификация 001](../../specs/001-local-core-profiles/spec.ru.md).
 
 ## Работает сегодня
 
 ```bash
 git clone --recurse-submodules https://github.com/dataengy/olist-lakehouse.git
 cd olist-lakehouse
-git submodule status          # четыре сетапа на закреплённых коммитах
+git submodule status          # ядро и шесть сетапов на закреплённых коммитах
+python3 scripts/docs_check.py # двойники, переключатели, ссылки; только стандартная библиотека
+make -C core init test        # тесты общего ядра на DuckDB; нужны just и uv
 ```
+
+Работающий сетап: [dagster-clickhouse](https://github.com/dataengy/olist-lakehouse-dagster-clickhouse/blob/main/README.ru.md#быстрый-старт).
 
 Порядок чтения: [README](../../README.ru.md), [обзор архитектуры](../architecture/overview.ru.md),
 [открытые вопросы](../OPEN-QUESTIONS.ru.md), затем [`specs/`](../../specs/README.ru.md).

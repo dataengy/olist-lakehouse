@@ -10,8 +10,9 @@ Brazilian marketplace, published as nine CSV files. This is an assumption until
 and what the licence allows. The files are never committed ([constitution](../../specs/constitution.md), principle 7).
 
 The tables and columns below are those of the published files, spelling included
-(`product_name_lenght` is the publisher's spelling). They were written from the dataset's public
-description and were *not verified* against downloaded files.
+(`product_name_lenght` is the publisher's spelling). They match the contract of the shared core,
+[`contracts/olist.odcs.yaml`](https://github.com/dataengy/olist-lakehouse-core/blob/main/contracts/olist.odcs.yaml), column by
+column. A setup compares the header of every file with that contract before it loads the file.
 
 ```mermaid
 erDiagram
@@ -102,34 +103,34 @@ erDiagram
 | ORDERS | `olist_orders_dataset.csv` | One row per order | Five timestamps describe the order's life; they drive the event replay ([question 5](../OPEN-QUESTIONS.md)) |
 | ORDER_ITEMS | `olist_order_items_dataset.csv` | One row per item of an order | Price and freight per item |
 | ORDER_PAYMENTS | `olist_order_payments_dataset.csv` | One row per payment of an order | An order can be paid in several parts |
-| ORDER_REVIEWS | `olist_order_reviews_dataset.csv` | One row per review | Free-text columns; `review_id` is not guaranteed unique |
+| ORDER_REVIEWS | `olist_order_reviews_dataset.csv` | One row per review | Free-text columns with line breaks inside quotes; the key is `review_id` with `order_id` |
 | PRODUCTS | `olist_products_dataset.csv` | One row per product | Category names are in Portuguese |
 | SELLERS | `olist_sellers_dataset.csv` | One row per seller | |
 | GEOLOCATION | `olist_geolocation_dataset.csv` | Many rows per zip code prefix | No key; joins through the prefix are many-to-many |
-| CATEGORY_TRANSLATION | `product_category_name_translation.csv` | One row per category | Portuguese to English |
+| CATEGORY_TRANSLATION | `product_category_name_translation.csv` | One row per category | Portuguese to English; the file starts with a byte order mark |
 
-## Layers (proposed)
+## Layers
 
-The layer names are a default, not a decision ([question 8](../OPEN-QUESTIONS.md),
-[ADR-0003](../adr/ADR-0003-lakehouse-stack.md)).
+The names are fixed by [ADR-0009](../adr/ADR-0009-shared-core-repository.md). The models of the core and
+mart layers live in the dbt package of the [shared core](https://github.com/dataengy/olist-lakehouse-core);
+the engine that stores a layer belongs to the setup. Event topics are *planned*.
 
 ```mermaid
 flowchart LR
-    f[/"source files"/] --> raw[("raw<br/>as landed, Iceberg")]
+    f[/"source files"/] --> raw[("raw<br/>as landed")]
     t[["event topics"]] --> raw
-    raw --> core[("core<br/>cleaned, conformed, Iceberg")]
-    core --> marts[("marts<br/>served, ClickHouse")]
+    raw --> core[("core<br/>cleaned, core_* views")]
+    core --> marts[("marts<br/>served, fct_* and dim_* tables")]
     marts --> m["metrics<br/>semantic layer"]
 ```
 
 | Layer | Holds | Written by | Read by |
 |---|---|---|---|
-| raw | Source tables as landed, plus load metadata | Batch load, stream ingestion | Transformations |
-| core | Typed, deduplicated, conformed entities: orders, items, payments, reviews, customers, sellers, products | dbt | Marts, checks against contracts |
-| marts | Aggregates and wide tables shaped for questions | dbt | Serving store, semantic layer, BI |
+| raw | The nine source tables as landed, one table per file | The loader of the setup | Transformations |
+| core | One model per entity: `core_orders`, `core_order_items`, `core_order_payments`, `core_order_reviews`, `core_customers`, `core_products`, `core_sellers`, `core_geolocation` | dbt | Marts |
+| marts | `fct_orders`, `fct_order_items`, `fct_daily_revenue`, `dim_customers`, `dim_products`, `dim_sellers` | dbt | Semantic layer, BI |
 
-Data contracts in ODCS describe the source datasets and the served marts
-([ADR-0006](../adr/ADR-0006-data-contracts-odcs.md)). The target model of the core and the marts
-is not designed yet; it arrives with the plan of [spec 001](../../specs/001-local-core-profiles/spec.md).
+[ADR-0006](../adr/ADR-0006-data-contracts-odcs.md) asks for ODCS contracts of the source datasets and of the
+served marts. The first exists in the shared core; the contracts of the marts are *planned*.
 
 **EN** | [RU](data-model.ru.md)

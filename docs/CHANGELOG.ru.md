@@ -4,6 +4,21 @@
 
 Одна запись на завершённую спецификацию, новые сверху.
 
+## 000 — Продолжение: общее ядро, шесть сетапов, проверка документации (2026-12-25, in review)
+
+- [ADR-0009](adr/ADR-0009-shared-core-repository.ru.md), accepted: общее ядро — репозиторий
+  `olist-lakehouse-core`, подключённый как `core/`; слои raw, core, marts. Вопросы 1 и 8 закрыты.
+- [ADR-0010](adr/ADR-0010-kestra-and-sqlmesh.ru.md), proposed: Kestra и SQLMesh в одном сетапе.
+- [ADR-0005](adr/ADR-0005-semantic-layer-and-bi.ru.md), по-прежнему proposed: в списке MetricFlow нет ClickHouse.
+- `scripts/docs_check.py` с тестами: двойники, переключатели, блоки Mermaid, ссылки и открытые задачи в
+  родителе и в каждом полученном сабмодуле (задача T900).
+- Архитектура, runbooks и дорожная карта соответствуют тому, что есть: ядро, пакетный путь dagster-clickhouse, шесть сетапов.
+- Ядро: README на двух языках и спецификация `core/001`. dagster-clickhouse: документы работающего
+  пакетного пути, черновик спецификации 002 для ingest. Архитектура, runbook и черновик спецификации для двух новых сетапов.
+- **Проверено:** тесты ядра (4) и dagster-clickhouse (2) проходят. Полная загрузка в ClickHouse для этой
+  записи **не повторялась**; код gcp ни разу не запускался в GCP.
+- **Не по порядку:** код ядра и dagster-clickhouse появился раньше спецификаций.
+
 ## 000 — Базовая линия документации и архитектуры (2026-12-25, in review)
 
 - Spec-Driven Development: [`specs/README.ru.md`](../specs/README.ru.md), [конституция](../specs/constitution.ru.md),

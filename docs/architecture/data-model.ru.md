@@ -10,8 +10,9 @@
 разрешает лицензия. Файлы никогда не коммитятся ([конституция](../../specs/constitution.ru.md), принцип 7).
 
 Таблицы и колонки ниже — те же, что в опубликованных файлах, включая написание
-(`product_name_lenght` — написание издателя). Они записаны по публичному описанию датасета и
-*не проверены* на скачанных файлах.
+(`product_name_lenght` — написание издателя). Они совпадают с контрактом общего ядра,
+[`contracts/olist.odcs.yaml`](https://github.com/dataengy/olist-lakehouse-core/blob/main/contracts/olist.odcs.yaml), колонка в
+колонку. Перед загрузкой сетап сверяет заголовок каждого файла с этим контрактом.
 
 ```mermaid
 erDiagram
@@ -102,34 +103,34 @@ erDiagram
 | ORDERS | `olist_orders_dataset.csv` | Одна строка на заказ | Пять временных меток описывают жизнь заказа; на них строится воспроизведение событий ([вопрос 5](../OPEN-QUESTIONS.ru.md)) |
 | ORDER_ITEMS | `olist_order_items_dataset.csv` | Одна строка на позицию заказа | Цена и доставка по позиции |
 | ORDER_PAYMENTS | `olist_order_payments_dataset.csv` | Одна строка на платёж по заказу | Заказ может оплачиваться несколькими частями |
-| ORDER_REVIEWS | `olist_order_reviews_dataset.csv` | Одна строка на отзыв | Колонки со свободным текстом; уникальность `review_id` не гарантирована |
+| ORDER_REVIEWS | `olist_order_reviews_dataset.csv` | Одна строка на отзыв | Свободный текст с переводами строк внутри кавычек; ключ — `review_id` вместе с `order_id` |
 | PRODUCTS | `olist_products_dataset.csv` | Одна строка на товар | Названия категорий на португальском |
 | SELLERS | `olist_sellers_dataset.csv` | Одна строка на продавца | |
 | GEOLOCATION | `olist_geolocation_dataset.csv` | Много строк на префикс почтового индекса | Ключа нет; соединения по префиксу дают «многие ко многим» |
-| CATEGORY_TRANSLATION | `product_category_name_translation.csv` | Одна строка на категорию | С португальского на английский |
+| CATEGORY_TRANSLATION | `product_category_name_translation.csv` | Одна строка на категорию | С португальского на английский; в начале файла стоит BOM |
 
-## Слои (предложение)
+## Слои
 
-Имена слоёв — значение по умолчанию, а не решение ([вопрос 8](../OPEN-QUESTIONS.ru.md),
-[ADR-0003](../adr/ADR-0003-lakehouse-stack.ru.md)).
+Имена закреплены в [ADR-0009](../adr/ADR-0009-shared-core-repository.ru.md). Модели слоёв core и marts
+лежат в dbt-пакете [общего ядра](https://github.com/dataengy/olist-lakehouse-core); движок, который хранит
+слой, — дело сетапа. Топики событий — *план*.
 
 ```mermaid
 flowchart LR
-    f[/"source files"/] --> raw[("raw<br/>as landed, Iceberg")]
+    f[/"source files"/] --> raw[("raw<br/>as landed")]
     t[["event topics"]] --> raw
-    raw --> core[("core<br/>cleaned, conformed, Iceberg")]
-    core --> marts[("marts<br/>served, ClickHouse")]
+    raw --> core[("core<br/>cleaned, core_* views")]
+    core --> marts[("marts<br/>served, fct_* and dim_* tables")]
     marts --> m["metrics<br/>semantic layer"]
 ```
 
 | Слой | Что содержит | Кто пишет | Кто читает |
 |---|---|---|---|
-| raw | Исходные таблицы как загружены и метаданные загрузки | Пакетная загрузка, потоковый приём | Трансформации |
-| core | Типизированные, дедуплицированные, согласованные сущности: заказы, позиции, платежи, отзывы, покупатели, продавцы, товары | dbt | Витрины, проверки по контрактам |
-| marts | Агрегаты и широкие таблицы под конкретные вопросы | dbt | Хранилище витрин, семантический слой, BI |
+| raw | Девять исходных таблиц как загружены, по таблице на файл | Загрузчик сетапа | Трансформации |
+| core | По модели на сущность: `core_orders`, `core_order_items`, `core_order_payments`, `core_order_reviews`, `core_customers`, `core_products`, `core_sellers`, `core_geolocation` | dbt | Витрины |
+| marts | `fct_orders`, `fct_order_items`, `fct_daily_revenue`, `dim_customers`, `dim_products`, `dim_sellers` | dbt | Семантический слой, BI |
 
-Контракты данных в ODCS описывают исходные датасеты и отдаваемые витрины
-([ADR-0006](../adr/ADR-0006-data-contracts-odcs.ru.md)). Целевая модель слоёв core и marts ещё
-не спроектирована; она появится вместе с планом [спецификации 001](../../specs/001-local-core-profiles/spec.ru.md).
+[ADR-0006](../adr/ADR-0006-data-contracts-odcs.ru.md) требует контракты ODCS для исходных датасетов и для
+отдаваемых витрин. Первый есть в общем ядре; контракты витрин — *план*.
 
 [EN](data-model.md) | **RU**

@@ -66,10 +66,18 @@ Small steps with IDs, ordered; `[P]` for those that can run in parallel.
 
 ## Checks before a pull request
 
-*Not automated yet* (task T900 of [spec 000](../../specs/000-docs-and-architecture/tasks.md)); by hand:
+```bash
+python3 scripts/docs_check.py
+```
 
-- every paired Markdown file has its `.ru.md` twin and both have the switcher on the first and the last line;
-- relative links resolve;
+It covers the parent and every checked-out submodule and exits with code 1 when a rule is broken:
+
+- every paired Markdown file has its `.ru.md` twin, and both have the switcher on the first and the last line;
+- both twins contain the same Mermaid blocks;
+- relative links and anchors resolve, and a Russian file links to Russian twins;
 - no unchecked task outside "Deferred".
+
+It does not check that the Russian text says the same as the English one, that Mermaid renders, or that
+external links open. The tests of the script itself: `python3 scripts/test_docs_check.py`.
 
 **EN** | [RU](sdd-workflow.ru.md)

@@ -4,6 +4,7 @@
 
 - Status: accepted
 - Date: 2026-12-25 (records the structure created on 2026-11-25)
+- Later: the home of the core is decided in [ADR-0009](ADR-0009-shared-core-repository.md); two more setups were added the same way
 
 ## Context
 

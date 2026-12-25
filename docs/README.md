@@ -2,9 +2,10 @@
 
 # Olist Lakehouse documentation
 
-Olist Lakehouse is a local lakehouse over the Olist e-commerce dataset with four optional
-deployment setups. Nothing is built yet: these documents describe the agreed target and the way
-to reach it. Parts that do not exist are marked *planned*; procedures that were not run are marked
+Olist Lakehouse is a local lakehouse over the Olist e-commerce dataset with six optional
+deployment setups. The shared core and the batch path of one setup exist
+([what exists today](architecture/overview.md#what-exists-today)); the rest of these documents describes
+the agreed target and the way to reach it. Parts that do not exist are marked *planned*; procedures that were not run are marked
 *not verified*.
 
 ## Index

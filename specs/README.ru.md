@@ -52,8 +52,8 @@ flowchart LR
    план ссылается на ADR и представления C4, на которые опирается.
 8. Языки: у этого файла, конституции и каждого `spec.md` есть русский двойник
    ([ADR-0007](../docs/adr/ADR-0007-bilingual-docs.ru.md)); `plan.md`, `tasks.md` и шаблоны — только на английском.
-9. В `specs/` лежат спецификации фич. Каталог `spec/` в единственном числе зарезервирован под
-   машиночитаемые стандарты (контракты данных, семантическая модель) и появится со своей спецификацией.
+9. В `specs/` лежат спецификации фич. Контракты данных лежат в `contracts/` общего ядра
+   ([ADR-0009](../docs/adr/ADR-0009-shared-core-repository.ru.md)); место семантической модели решает её собственная спецификация.
 
 ## Индекс
 
@@ -62,10 +62,13 @@ flowchart LR
 | 000 | [Базовая линия документации и архитектуры](000-docs-and-architecture/spec.ru.md) | in review |
 | 001 | [Профили локального ядра](001-local-core-profiles/spec.ru.md) | draft |
 
+У [общего ядра](https://github.com/dataengy/olist-lakehouse-core) есть `specs/001-shared-core/spec.md`; ссылка на неё — `core/001`.
 У репозиториев сетапов свои спецификации; в каждом есть черновик `specs/001-<setup>-deployment/spec.md`:
 [dagster-clickhouse](https://github.com/dataengy/olist-lakehouse-dagster-clickhouse),
 [yandex-cloud](https://github.com/dataengy/olist-lakehouse-yandex-cloud),
 [gcp](https://github.com/dataengy/olist-lakehouse-gcp),
-[databricks-fe](https://github.com/dataengy/olist-lakehouse-databricks-fe).
+[databricks-fe](https://github.com/dataengy/olist-lakehouse-databricks-fe),
+[sqlmesh-kestra-starrocks](https://github.com/dataengy/olist-lakehouse-sqlmesh-kestra-starrocks),
+[dbt2-gcp-duckdb](https://github.com/dataengy/olist-lakehouse-dbt2-gcp-duckdb).
 
 [EN](README.md) | **RU**
