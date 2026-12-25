@@ -25,6 +25,8 @@ flowchart TB
     core --> s2["setups/yandex-cloud"]
     core --> s3["setups/gcp"]
     core --> s4["setups/databricks-fe"]
+    core --> s5["setups/sqlmesh-kestra-starrocks"]
+    core --> s6["setups/dbt2-gcp-duckdb"]
 ```
 
 Одно ядро — N сетапов: то, что не зависит от стека, описывается один раз; локальное ядро и каждый
@@ -62,6 +64,8 @@ flowchart LR
     parent -->|"submodule setups/yandex-cloud"| yc["olist-lakehouse-yandex-cloud"]
     parent -->|"submodule setups/gcp"| gcp["olist-lakehouse-gcp"]
     parent -->|"submodule setups/databricks-fe"| dbx["olist-lakehouse-databricks-fe"]
+    parent -->|"submodule setups/sqlmesh-kestra-starrocks"| sks["olist-lakehouse-sqlmesh-kestra-starrocks"]
+    parent -->|"submodule setups/dbt2-gcp-duckdb"| d2["olist-lakehouse-dbt2-gcp-duckdb"]
 ```
 
 Каждый сетап — самостоятельный репозиторий и должен запускаться, будучи склонированным отдельно.
@@ -75,6 +79,8 @@ flowchart LR
 | [olist-lakehouse-yandex-cloud](https://github.com/dataengy/olist-lakehouse-yandex-cloud) | dataengy | submodule | [`setups/yandex-cloud`](setups) | `../olist-lakehouse-yandex-cloud` | Самостоятельное развёртывание в Yandex Cloud: управляемая Kafka, Airflow/Cosmos, Trino, Spark/Iceberg, ClickHouse, оценка семантического слоя и Metabase |
 | [olist-lakehouse-gcp](https://github.com/dataengy/olist-lakehouse-gcp) | dataengy | submodule | [`setups/gcp`](setups) | `../olist-lakehouse-gcp` | Самостоятельное развёртывание в GCP: Composer, Pub/Sub, BigQuery, ClickHouse Cloud и Looker/LookML для семантического моделирования и BI |
 | [olist-lakehouse-databricks-fe](https://github.com/dataengy/olist-lakehouse-databricks-fe) | dataengy | submodule | [`setups/databricks-fe`](setups) | `../olist-lakehouse-databricks-fe` | Самостоятельный сетап на Databricks Free Edition. Проверить ограничения редакции и описать необязательные интеграции с AWS IAM, Kafka и Iceberg |
+| [olist-lakehouse-sqlmesh-kestra-starrocks](https://github.com/dataengy/olist-lakehouse-sqlmesh-kestra-starrocks) | dataengy | submodule | [`setups/sqlmesh-kestra-starrocks`](setups) | `../olist-lakehouse-sqlmesh-kestra-starrocks` | Самостоятельное развёртывание: SQLMesh, Kestra и StarRocks поверх Iceberg; заготовка, вопрос 15 |
+| [olist-lakehouse-dbt2-gcp-duckdb](https://github.com/dataengy/olist-lakehouse-dbt2-gcp-duckdb) | dataengy | submodule | [`setups/dbt2-gcp-duckdb`](setups) | `../olist-lakehouse-dbt2-gcp-duckdb` | Самостоятельный сетап: dbt 2.0 и DuckDB в GCP; заготовка, вопрос 16 |
 
 Закреплённый коммит (пин) каждого сетапа записан в дереве этого репозитория; его печатает
 `git submodule status`. Почему проект разбит именно так: [ADR-0001](docs/adr/ADR-0001-parent-repo-and-setup-submodules.ru.md).
