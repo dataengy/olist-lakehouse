@@ -17,12 +17,12 @@ column. A setup compares the header of every file with that contract before it l
 ```mermaid
 erDiagram
     CUSTOMERS ||--o{ ORDERS : places
-    ORDERS ||--|{ ORDER_ITEMS : contains
+    ORDERS ||--o{ ORDER_ITEMS : contains
     ORDERS ||--o{ ORDER_PAYMENTS : "paid by"
     ORDERS ||--o{ ORDER_REVIEWS : "reviewed in"
     PRODUCTS ||--o{ ORDER_ITEMS : "sold as"
     SELLERS ||--o{ ORDER_ITEMS : fulfils
-    CATEGORY_TRANSLATION ||--o{ PRODUCTS : names
+    CATEGORY_TRANSLATION |o--o{ PRODUCTS : names
     GEOLOCATION }o..o{ CUSTOMERS : "zip code prefix"
     GEOLOCATION }o..o{ SELLERS : "zip code prefix"
     CUSTOMERS {
@@ -59,8 +59,8 @@ erDiagram
         decimal payment_value
     }
     ORDER_REVIEWS {
-        string review_id
-        string order_id FK
+        string review_id PK
+        string order_id PK
         int review_score
         string review_comment_title
         string review_comment_message
@@ -100,11 +100,11 @@ erDiagram
 | Table | Source file | Grain | Notes |
 |---|---|---|---|
 | CUSTOMERS | `olist_customers_dataset.csv` | One row per order-level customer id | `customer_unique_id` identifies the person across orders |
-| ORDERS | `olist_orders_dataset.csv` | One row per order | Five timestamps describe the order's life; they drive the event replay ([question 5](../OPEN-QUESTIONS.md)) |
+| ORDERS | `olist_orders_dataset.csv` | One row per order | 775 of 99,441 orders have no items; the estimated delivery is always midnight. Five timestamps describe the order's life; they drive the event replay ([question 5](../OPEN-QUESTIONS.md)) |
 | ORDER_ITEMS | `olist_order_items_dataset.csv` | One row per item of an order | Price and freight per item |
 | ORDER_PAYMENTS | `olist_order_payments_dataset.csv` | One row per payment of an order | An order can be paid in several parts |
-| ORDER_REVIEWS | `olist_order_reviews_dataset.csv` | One row per review | Free-text columns with line breaks inside quotes; the key is `review_id` with `order_id` |
-| PRODUCTS | `olist_products_dataset.csv` | One row per product | Category names are in Portuguese |
+| ORDER_REVIEWS | `olist_order_reviews_dataset.csv` | One row per review | Free-text columns with line breaks inside quotes; the key is `review_id` with `order_id`, because 789 review ids belong to more than one order |
+| PRODUCTS | `olist_products_dataset.csv` | One row per product | Category names are in Portuguese; 610 products have no category, 13 have one without a translation |
 | SELLERS | `olist_sellers_dataset.csv` | One row per seller | |
 | GEOLOCATION | `olist_geolocation_dataset.csv` | Many rows per zip code prefix | No key; joins through the prefix are many-to-many |
 | CATEGORY_TRANSLATION | `product_category_name_translation.csv` | One row per category | Portuguese to English; the file starts with a byte order mark |
@@ -113,7 +113,8 @@ erDiagram
 
 The names are fixed by [ADR-0009](../adr/ADR-0009-shared-core-repository.md). The models of the core and
 mart layers live in the dbt package of the [shared core](https://github.com/dataengy/olist-lakehouse-core);
-the engine that stores a layer belongs to the setup. Event topics are *planned*.
+the engine that stores a layer belongs to the setup. Event topics
+and the semantic layer are *planned*.
 
 ```mermaid
 flowchart LR

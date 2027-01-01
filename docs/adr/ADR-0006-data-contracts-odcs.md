@@ -27,8 +27,8 @@ contains, "the same path" cannot be checked: each setup would be correct by its 
 
 ## Open points
 
-- The ODCS version and the checking tool are fixed by the spec that introduces the contracts.
-- ~~Where the contract files live~~: in `contracts/` of the shared core, in ODCS 3.2.0. No separate
+- ~~The ODCS version, the checking tool and the place of the files~~: `contracts/` of the shared core, in ODCS 3.2.0. No separate
   checking tool is chosen: the core compares CSV headers with the contract, the dbt tests check the keys.
+- Who writes the contracts of the marts and when: [question 17](../OPEN-QUESTIONS.md).
 
 **EN** | [RU](ADR-0006-data-contracts-odcs.ru.md)

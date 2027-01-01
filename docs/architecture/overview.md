@@ -8,13 +8,13 @@ setup, and the decisions in [`../adr/`](../adr/README.md).
 
 ## What exists today
 
-As of 2026-12-25, on the `main` branches:
+As of 2027-01-01, on the `main` branches:
 
 | Part | Exists | Does not exist |
 |---|---|---|
-| Shared core, `core/` | Contract of nine raw tables, CSV check, dbt package with 8 `core_*` views and 6 marts, tests on DuckDB | Metric definitions, contracts of the marts, release tags |
-| dagster-clickhouse | Batch path: CSV into ClickHouse, the dbt package of the core, Dagster assets, `make run` | Redpanda, Spark with Iceberg, semantic model evaluation, BI |
-| gcp | Documentation; the first code is not on `main` | Everything else |
+| Shared core, `core/` | Contract of nine raw tables, CSV check, dbt package with 8 `core_*` views and 6 marts, tests on DuckDB | Metric definitions, contracts of the marts |
+| dagster-clickhouse | Batch path: CSV into ClickHouse, the dbt package of the core, Dagster assets, `make run` | The ingest of its spec 002 (the code is on a branch), Redpanda, Spark with Iceberg, semantic model evaluation, BI |
+| gcp | Documentation; the first code is on a branch, not on `main` | Everything else |
 | yandex-cloud, databricks-fe, sqlmesh-kestra-starrocks, dbt2-gcp-duckdb | Documentation | Everything else |
 | Local core in the parent | Specifications, documentation, `scripts/docs_check.py` | Every profile |
 
@@ -59,8 +59,8 @@ flowchart LR
     ctr -.-> srv
 ```
 
-The path is a chain of capabilities. Each capability has one technology in the local core and
-may have another in a setup. The table lists only what the READMEs state; "not stated" means the
+The path is a chain of capabilities. Each capability has one or more technologies in the local core
+and may have another in a setup. The table lists only what the READMEs state; "not stated" means the
 README is silent and a spec has to decide.
 
 | Capability | Local core | dagster-clickhouse | yandex-cloud | gcp | databricks-fe | sqlmesh-kestra-starrocks | dbt2-gcp-duckdb |
@@ -69,10 +69,10 @@ README is silent and a spec has to decide.
 | Orchestration | Airflow with Cosmos, Dagster | Dagster | Airflow with Cosmos | Composer | not stated | Kestra | not stated |
 | Processing and tables | Spark with Iceberg | Spark with Iceberg | Spark with Iceberg, Trino | BigQuery | Databricks; Iceberg optional | Iceberg; the writer is not stated | DuckDB |
 | Serving | ClickHouse | ClickHouse | ClickHouse | ClickHouse Cloud | not stated | StarRocks | not stated |
-| Transformation | dbt with dbt_project_evaluator | not stated | dbt through Cosmos | not stated | not stated | SQLMesh | dbt 2.0 |
+| Transformation | dbt with dbt_project_evaluator | dbt package of the core | dbt through Cosmos | dbt package of the core | dbt package of the core | SQLMesh or dbt: open | dbt 2.0 |
 | Semantic layer | MetricFlow, Cube, Ossie exchange | semantic model evaluation | semantic layer evaluation | Looker / LookML | not stated | not stated | not stated |
 | BI | Metabase | not stated | Metabase | Looker | not stated | not stated | not stated |
-| Data contracts | ODCS | not stated | not stated | not stated | not stated | not stated | not stated |
+| Data contracts | ODCS | ODCS contract of the core | not stated | not stated | not stated | not stated | not stated |
 
 Where a setup uses the [shared core](https://github.com/dataengy/olist-lakehouse-core), the core settles two
 rows for it: transformation is the dbt package of the core, and the raw tables follow its ODCS contract.

@@ -30,6 +30,13 @@ git submodule status
 | `+` | Сабмодуль стоит на другом коммите, не на пине |
 | `-` | Сабмодуль не инициализирован |
 
+`git pull` и смена ветки родителя сдвигают пины, но не рабочие копии: `+` появляется и без ваших
+изменений. Перед коммитом верните рабочие копии на пины:
+
+```bash
+git submodule update --init --recursive
+```
+
 ## Изменить сетап и обновить его пин
 
 Порядок важен: коммит сетапа отправляется раньше, чем родитель на него сошлётся. Схема:
@@ -47,7 +54,7 @@ git switch --detach origin/main
 cd ../..
 git switch -c chore/bump-gcp
 git add setups/gcp
-git commit -m "chore(setups): bump gcp"
+git commit -m "chore(000): bump gcp"
 # затем pull request в родителе
 ```
 
@@ -62,7 +69,7 @@ git commit -m "chore(setups): bump gcp"
 3. В родителе переставьте `core/` и изменённые сетапы одним коммитом.
 
 `git submodule status --recursive` показывает, какой коммит ядра у каждого потребителя. Переименованная
-модель или колонка ломает потребителей: отметьте это в коммите знаком `!` (`refactor(dbt)!: …`).
+модель или колонка ломает потребителей: отметьте это в коммите знаком `!` (`refactor(001)!: …`).
 
 ## Работа с локальными клонами
 
@@ -75,31 +82,40 @@ git commit -m "chore(setups): bump gcp"
 
 ```bash
 git submodule init
-git config submodule.setups/gcp.url "$(cd ../olist-lakehouse-gcp && pwd)"
-git -c protocol.file.allow=always submodule update
+sib=$(cd ../olist-lakehouse-gcp && pwd) && git config submodule.setups/gcp.url "$sib"
+git -c protocol.file.allow=always submodule update --init --recursive
 ```
 
-`protocol.file.allow=always` обязателен: по умолчанию git отказывается клонировать сабмодуль из локального пути.
+`protocol.file.allow=always` нужен и при каждом следующем `git submodule update`: по умолчанию git отказывается
+клонировать и обновлять сабмодуль из локального пути. `sib=… &&` останавливает команду, если соседнего клона
+нет; без этого git записал бы пустой URL. В связанном worktree `../` — другой каталог: укажите полный путь.
 
 В клоне, где сетап уже получен:
 
 ```bash
-git config submodule.setups/gcp.url "$(cd ../olist-lakehouse-gcp && pwd)"
-git -C setups/gcp remote set-url origin "$(cd ../olist-lakehouse-gcp && pwd)"
+sib=$(cd ../olist-lakehouse-gcp && pwd) && git config submodule.setups/gcp.url "$sib" &&
+  git -C setups/gcp remote set-url origin "$sib"
 ```
 
-Вернуться к каноническим URL из `.gitmodules`:
+Теперь `origin` у `setups/gcp` — соседний клон, а не GitHub. Push уходит в соседний клон, а `origin/main` — это
+его `main`, где могут быть коммиты, которых больше ни у кого нет. Прежде чем менять сетап или обновлять его
+пин, вернитесь к каноническому URL из `.gitmodules`:
 
 ```bash
-git submodule sync
+git submodule sync setups/gcp && git -C setups/gcp fetch --prune origin
 ```
+
+`git submodule sync` без пути возвращает все сабмодули.
 
 ## Грабли
 
 - **Слияние со squash или rebase в сабмодуле.** Коммиты заменяются новыми, и пин на коммит ветки больше не
   достижим из `main`. Сливайте merge-коммитом или обновляйте пин после слияния.
 - **Пин на коммит, который не был отправлен.** У всех остальных `git submodule update` падает.
-  Сначала отправьте ветку сетапа; проверка: `git -C setups/gcp branch -r --contains HEAD`.
+  Сначала отправьте ветку сетапа; проверка: `git -C setups/gcp branch -r --contains HEAD`. Она ничего не
+  доказывает, пока `origin` — локальный клон: сначала посмотрите `git -C setups/gcp remote get-url origin`.
+- **`git add -A` или `git commit -a` в родителе, пока `status` показывает `+`.** Старая рабочая копия
+  записывается как новый пин и молча отменяет чужое обновление. Добавляйте файлы по путям.
 - **В локальном клоне нет закреплённого коммита.** С локальными URL обновление падает, если в
   соседнем клоне нет этого коммита: `git -C ../olist-lakehouse-gcp cat-file -e <commit>`.
 - **Коммит в detached HEAD.** Такой коммит легко потерять; создайте ветку до правок.

@@ -5,7 +5,7 @@
 Nothing is built in this repository without a specification. A spec says what is needed and why,
 a plan says how, tasks say in which steps. Code, Compose files and infrastructure follow an
 approved spec, never the other way round ([ADR-0008](../docs/adr/ADR-0008-spec-driven-development.md)).
-The same cycle applies inside every setup repository under [`setups/`](../setups).
+The same cycle applies inside the shared core in [`core/`](../core) and every setup repository under [`setups/`](../setups).
 
 ## Cycle
 
@@ -40,9 +40,9 @@ Templates: [`_templates/spec.md`](_templates/spec.md), [`_templates/plan.md`](_t
    reused. A spec of another repository is referenced as `<setup>/NNN`, for example `gcp/001`.
 2. The status in the spec header moves `draft → approved → in progress → in review → done`;
    a replaced spec becomes `superseded`. Only the owner approves a spec and accepts the result.
-3. Anything unknown is written as `[NEEDS CLARIFICATION: question]` in the spec and gets a row in
-   [`docs/OPEN-QUESTIONS.md`](../docs/OPEN-QUESTIONS.md). A spec is approved only when every marker
-   is resolved or has a recorded default.
+3. Anything unknown is written as `[NEEDS CLARIFICATION: question]` in the spec. A question that concerns more than
+   one repository also gets a row in [`docs/OPEN-QUESTIONS.md`](../docs/OPEN-QUESTIONS.md). A spec is approved only when every marker
+   is resolved, has a recorded default or is explicitly assigned to the plan.
 4. `plan.md` is written only for an approved spec and starts with a constitution check.
    A technology decision that outlives the feature becomes an ADR.
 5. `tasks.md` lists tasks as `- [ ] T001 …`; `[P]` marks tasks that may run in parallel. A task

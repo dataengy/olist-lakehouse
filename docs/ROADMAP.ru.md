@@ -11,8 +11,8 @@
 | Пункт | Содержание | Спецификация | Статус |
 |---|---|---|---|
 | Базовая линия | Процесс SDD, конституция, архитектура, представления C4, ADR, runbooks, документация EN/RU в родителе и четырёх сетапах | [000](../specs/000-docs-and-architecture/spec.ru.md) | in review (2026-12-25) |
-| Продолжение | Общее ядро и шесть сетапов в документации, ADR-0009 и ADR-0010, `scripts/docs_check.py` | [000](../specs/000-docs-and-architecture/spec.ru.md), T900 | in review (2026-12-25) |
-| Гигиена репозиториев | Remote у локальных клонов, правила игнорирования в сетапах; сам родитель на GitHub с pull request 1 | отложенные задачи [000](../specs/000-docs-and-architecture/tasks.md) | wip |
+| Продолжение | Общее ядро и шесть сетапов в документации, ADR-0009 и ADR-0010, `scripts/docs_check.py`; ревью восьми репозиториев | [000](../specs/000-docs-and-architecture/spec.ru.md), T070–T075 | in review (2027-01-01) |
+| Гигиена репозиториев | Правила игнорирования в пяти сетапах, просмотр схем на GitHub | отложенные задачи [000](../specs/000-docs-and-architecture/tasks.md) | wip |
 
 ## M1 — Локальное ядро: первый запускаемый профиль
 
@@ -36,11 +36,14 @@
 | Пункт | Содержание | Спецификация | Статус |
 |---|---|---|---|
 | dagster-clickhouse | Самостоятельное развёртывание Dagster; пакетный путь работает | `dagster-clickhouse/001` | wip |
-| dagster-clickhouse: ingest | Postgres как источник, пакетная загрузка и захват изменений (CDC) в ClickHouse | `dagster-clickhouse/002` | todo |
+| dagster-clickhouse: ingest | Postgres как источник, пакетная загрузка и захват изменений (CDC) в ClickHouse | `dagster-clickhouse/002` | wip |
 | yandex-cloud | Самостоятельное развёртывание в Yandex Cloud | `yandex-cloud/001` | todo |
 | gcp | Самостоятельное развёртывание в GCP; первый код ещё не в `main` | `gcp/001` | wip |
 | databricks-fe | Сетап на Databricks Free Edition | `databricks-fe/001` | todo |
 | sqlmesh-kestra-starrocks | Kestra, SQLMesh и StarRocks поверх Iceberg ([ADR-0010](adr/ADR-0010-kestra-and-sqlmesh.ru.md), предложение) | `sqlmesh-kestra-starrocks/001` | todo |
 | dbt2-gcp-duckdb | dbt 2.0 и DuckDB в GCP | `dbt2-gcp-duckdb/001` | todo |
+| aws | AWS: S3 Tables или Iceberg в S3, каталог Glue, Athena или Spark; репозиторий пока приватный ([ADR-0011](adr/ADR-0011-three-more-setups.ru.md), proposed) | `aws/001` | todo |
+| azure-dbx | Azure Databricks с Unity Catalog поверх ADLS Gen2; репозиторий пока приватный ([ADR-0011](adr/ADR-0011-three-more-setups.ru.md), proposed) | `azure-dbx/001` | todo |
+| iceberg-trino-local | Iceberg с REST-каталогом и Trino на ноутбуке; репозиторий пока приватный ([ADR-0011](adr/ADR-0011-three-more-setups.ru.md), proposed) | `iceberg-trino-local/001` | todo |
 
 [EN](ROADMAP.md) | **RU**

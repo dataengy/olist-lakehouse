@@ -64,7 +64,7 @@ against ODCS data contracts, so that a run fails when the model or the data brea
 As an analyst, I want metrics defined once and exposed through MetricFlow and through Cube,
 with dashboards in Metabase, so that the semantic layers can be compared on the same numbers.
 
-- [NEEDS CLARIFICATION: what "Apache Ossie semantic-model exchange" refers to and its role; question 9]
+- [NEEDS CLARIFICATION: what "Apache Ossie semantic-model exchange" refers to and its role, and whether MetricFlow answers the metrics on ClickHouse; question 9]
 
 ## Requirements
 
@@ -83,7 +83,7 @@ with dashboards in Metabase, so that the semantic layers can be compared on the 
 - **FR-008** The stack-independent parts are usable by the setup repositories without the parent
   checked out: they come from the shared core repository (ADR-0009).
 - **FR-009** The Iceberg catalog and storage of the local core are named in the plan.
-  [NEEDS CLARIFICATION: question 7]
+  The plan also says how the marts reach ClickHouse. [NEEDS CLARIFICATION: question 7]
 - **FR-010** The local core uses the layers raw, core and marts and the dbt package of the shared core
   (ADR-0009). The plan names the engine that runs dbt.
 

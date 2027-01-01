@@ -55,15 +55,21 @@
 - [x] T062 Check `.gitmodules` parsing and submodule status
 - [x] T063 Commit in the setups, then record the new pins in the parent
 
+## Phase 8 — Follow-up and review
+
+- [x] T070 Shared core and the two later setups in the documents, ADR-0009 and ADR-0010 (2026-12-25)
+- [x] T071 `scripts/docs_check.py` with tests, was T900 (2026-12-25)
+- [x] T072 `main` of the parent on GitHub, was T902 (2026-12-25, pull request 1)
+- [x] T073 GitHub `origin` in every local sibling clone, was T903 (seen on 2027-01-01)
+- [x] T074 Second empty clone of the parent, was T905 (gone on 2027-01-01)
+- [x] T075 Review of the eight repositories: documents against code, data and the documentation of the tools (2027-01-01)
+
 ## Deferred
 
 Found by the review, outside this spec. Each needs the owner's decision or its own spec.
 
-- T900 Done on 2026-12-25 as `scripts/docs_check.py`. The `just docs-check` recipe is still deferred: no `Justfile` yet; belongs to spec 001.
-- T901 Render-check the Mermaid diagrams on GitHub. Deferred until the push: every diagram passes the Mermaid 12.4.1 parser (run by hand on 2026-12-25), but a headless browser could not run locally.
-- T902 Done on 2026-12-25: the parent has its `main` branch on GitHub (pull request 1).
-- T903 Add the GitHub `origin` remote to the four local setup clones; they have none although their commits are on GitHub. Deferred: outside this worktree.
-- T904 Add `.gitignore` to the setup repositories (`.idea/` is untracked in each). Deferred: a parallel task works in two of them.
-- T905 Remove or repurpose the second, empty local clone of the parent that points at the same GitHub repository. Deferred: the owner's call.
+- T900 The recipe `just docs-check`. Deferred: no `Justfile` yet; belongs to spec 001.
+- T901 Render-check the Mermaid diagrams on GitHub. Deferred: the documents are on GitHub, nobody has looked at every diagram there yet. Every diagram passes the Mermaid parser (run by hand on 2027-01-01); a headless browser could not run locally.
+- T904 Add `.gitignore` to the five setup repositories that have none on `main`. Deferred: each gets it with its first code; dagster-clickhouse has one.
 - T906 Remove the untracked `setups/.gitkeep` from the main checkout. Deferred: the file is not in this worktree.
 - T907 Project shell by the owner's standard (`Makefile`, `Justfile`, `.env.template`). Deferred: belongs to spec 001.

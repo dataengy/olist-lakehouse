@@ -14,7 +14,7 @@ Olist Lakehouse — локальный lakehouse на датасете инте�
 |---|---|
 | [architecture/overview.ru.md](architecture/overview.ru.md) | Цели, ограничения, атрибуты качества, строительные блоки, риски |
 | [architecture/diagrams.ru.md](architecture/diagrams.ru.md) | Ментальные модели, диаграммы потоков данных, активности и последовательности |
-| [architecture/data-model.ru.md](architecture/data-model.ru.md) | Исходные таблицы датасета и планируемые слои |
+| [architecture/data-model.ru.md](architecture/data-model.ru.md) | Исходные таблицы датасета и слои |
 | [architecture/c4/](architecture/c4/README.ru.md) | Представления C4: контекст, контейнеры, компоненты |
 | [adr/](adr/README.ru.md) | Architecture Decision Records |
 | [runbooks/local-dev.ru.md](runbooks/local-dev.ru.md) | Локальная разработка |
