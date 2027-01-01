@@ -61,6 +61,7 @@ flowchart LR
 |---|---|---|
 | 000 | [Базовая линия документации и архитектуры](000-docs-and-architecture/spec.ru.md) | in review |
 | 001 | [Профили локального ядра](001-local-core-profiles/spec.ru.md) | draft |
+| 002 | [Инструменты для агентов в каждом репозитории](002-agent-tooling/spec.ru.md) | in review |
 
 У [общего ядра](https://github.com/dataengy/olist-lakehouse-core) есть `specs/001-shared-core/spec.md`; ссылка на неё — `core/001`.
 У репозиториев сетапов свои спецификации; в каждом есть черновик `specs/001-<setup>-deployment/spec.md`:

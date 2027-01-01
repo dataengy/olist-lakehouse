@@ -12,6 +12,7 @@ confirms it ([question 10](OPEN-QUESTIONS.md)).
 |---|---|---|---|
 | Baseline | SDD process, constitution, architecture, C4 views, ADRs, runbooks, EN/RU documentation in the parent and the four setups | [000](../specs/000-docs-and-architecture/spec.md) | in review (2026-12-25) |
 | Follow-up | Shared core and six setups in the documentation, ADR-0009 and ADR-0010, `scripts/docs_check.py`; review of the eight repositories | [000](../specs/000-docs-and-architecture/spec.md), T070–T075 | in review (2027-01-01) |
+| Agent tooling | Contract, settings and one plugin with skills, hooks and subagents for the eleven repositories ([ADR-0012](adr/ADR-0012-agent-plugin.md), proposed) | [002](../specs/002-agent-tooling/spec.md) | in review (2027-01-01) |
 | Repository hygiene | Ignore rules in five setups, a look at the diagrams on GitHub | deferred tasks of [000](../specs/000-docs-and-architecture/tasks.md) | wip |
 
 ## M1 — Local core: first runnable profile
