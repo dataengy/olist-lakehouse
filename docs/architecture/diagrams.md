@@ -17,13 +17,13 @@ flowchart TB
         dm["dbt package: core and marts"]
         sm["Metric definitions (planned)"]
     end
-    core --> lc["Local core<br/>Compose profiles in the parent"]
+    core --> lc["Local core (planned)<br/>Compose profiles in the parent"]
     core --> s1["setups/dagster-clickhouse"]
-    core --> s2["setups/yandex-cloud"]
-    core --> s3["setups/gcp"]
-    core --> s4["setups/databricks-fe"]
-    core --> s5["setups/sqlmesh-kestra-starrocks"]
-    core --> s6["setups/dbt2-gcp-duckdb"]
+    core -.-> s2["setups/yandex-cloud (planned)"]
+    core -.-> s3["setups/gcp (planned)"]
+    core -.-> s4["setups/databricks-fe (planned)"]
+    core -.-> s5["setups/sqlmesh-kestra-starrocks (planned)"]
+    core -.-> s6["setups/dbt2-gcp-duckdb (planned)"]
 ```
 
 ## Mental model: the data path
@@ -78,7 +78,7 @@ flowchart TB
 flowchart LR
     ds[/"Olist dataset publisher"/] -->|CSV files| p0(("0 Olist Lakehouse"))
     eng[/"Engineer"/] -->|profile choice, configuration| p0
-    p0 -->|service URLs, run status| eng
+    p0 -->|run status, check results| eng
     an[/"Analyst"/] -->|metric requests| p0
     p0 -->|dashboards, metrics| an
 ```
@@ -98,7 +98,7 @@ flowchart LR
         P3(("3 Load tables"))
         P4(("4 Transform"))
         P5(("5 Validate"))
-        P6(("6 Serve"))
+        P6(("6 Build marts"))
         P7(("7 Define metrics"))
         P8(("8 Visualise"))
     end
@@ -117,18 +117,20 @@ flowchart LR
     D2 -->|stream| P3
     E2 -->|profile, configuration| P3
     P3 -->|raw tables| D3
+    P3 -->|run status| E2
     D3 --> P4
-    P4 -->|core and mart tables| D3
+    P4 -->|core models| D3
     D3 --> P5
     D5 -->|contracts| P5
     P5 -->|check results| E2
     D3 --> P6
-    P6 --> D4
+    P6 -->|marts| D4
     D4 --> P7
     D5 -->|metric definitions| P7
     P7 -->|metrics| P8
     D4 --> P8
-    P8 -->|dashboards| E3
+    E3 -->|metric requests| P8
+    P8 -->|dashboards, metrics| E3
 ```
 
 ## Activity: the SDD cycle
@@ -191,11 +193,13 @@ flowchart TD
 
 ## Sequence: one batch load
 
+The first profile has no orchestrator ([question 4](../OPEN-QUESTIONS.md)): a `make` target starts the load there.
+
 ```mermaid
 sequenceDiagram
     actor E as Engineer
     participant M as make run
-    participant O as Orchestrator
+    participant O as Make target or orchestrator
     participant S as Spark
     participant I as Iceberg tables
     participant D as dbt
@@ -207,9 +211,9 @@ sequenceDiagram
     O->>S: submit the load job
     S->>I: write raw tables
     O->>D: build models, run tests
-    D->>I: build core and mart tables
-    Note over D,I: the plan of spec 001 names the engine that runs dbt
-    O->>C: load the marts
+    D->>I: read raw tables, build core models
+    D->>C: build marts
+    Note over D,C: the plan of spec 001 names the engine that runs dbt and how the marts reach ClickHouse
     E->>B: open the dashboard
     B->>C: query the marts
     C-->>B: rows

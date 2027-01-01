@@ -41,7 +41,7 @@ C4Context
     Rel(analyst, olh, "Views dashboards and metrics", "browser")
     Rel(olh, src, "Reads source files")
     Rel(eng, gh, "Clones, pushes, bumps submodule pins", "git")
-    Rel(olh, clouds, "Deploys the optional setups")
+    Rel(olh, clouds, "Optional setups run on")
 ```
 
 ## Level 1 — system landscape
@@ -69,6 +69,7 @@ C4Context
     Rel(eng, sks, "Deploys")
     Rel(eng, d2, "Deploys")
     Rel(core, src, "Reads")
+    Rel(dc, src, "Reads")
     Rel(core, dc, "Pins as a submodule")
     Rel(core, yc, "Pins as a submodule")
     Rel(core, gcp, "Pins as a submodule")

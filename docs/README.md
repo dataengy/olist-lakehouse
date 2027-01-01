@@ -14,7 +14,7 @@ the agreed target and the way to reach it. Parts that do not exist are marked *p
 |---|---|
 | [architecture/overview.md](architecture/overview.md) | Goals, constraints, quality attributes, building blocks, risks |
 | [architecture/diagrams.md](architecture/diagrams.md) | Mental models, data flow diagrams, activity and sequence diagrams |
-| [architecture/data-model.md](architecture/data-model.md) | Source tables of the dataset and the planned layers |
+| [architecture/data-model.md](architecture/data-model.md) | Source tables of the dataset and the layers |
 | [architecture/c4/](architecture/c4/README.md) | C4 views: context, containers, components |
 | [adr/](adr/README.md) | Architecture Decision Records |
 | [runbooks/local-dev.md](runbooks/local-dev.md) | Local development |

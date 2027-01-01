@@ -22,13 +22,13 @@ flowchart TB
         dm["dbt package: core and marts"]
         sm["Metric definitions (planned)"]
     end
-    core --> lc["Local core<br/>Compose profiles in this repository"]
+    core --> lc["Local core (planned)<br/>Compose profiles in this repository"]
     core --> s1["setups/dagster-clickhouse"]
-    core --> s2["setups/yandex-cloud"]
-    core --> s3["setups/gcp"]
-    core --> s4["setups/databricks-fe"]
-    core --> s5["setups/sqlmesh-kestra-starrocks"]
-    core --> s6["setups/dbt2-gcp-duckdb"]
+    core -.-> s2["setups/yandex-cloud (planned)"]
+    core -.-> s3["setups/gcp (planned)"]
+    core -.-> s4["setups/databricks-fe (planned)"]
+    core -.-> s5["setups/sqlmesh-kestra-starrocks (planned)"]
+    core -.-> s6["setups/dbt2-gcp-duckdb (planned)"]
 ```
 
 One core, N setups: what does not depend on a stack is defined once; the local core and each setup
@@ -74,11 +74,13 @@ flowchart LR
     dc -->|"submodule core"| core
 ```
 
-Each setup is an independent repository and must also run when cloned alone; it brings the shared core
-as its own submodule ([ADR-0009](docs/adr/ADR-0009-shared-core-repository.md)). Submodules use
-their canonical `dataengy` GitHub remotes so they initialise correctly from a fresh clone.
+Each setup is an independent repository and must also run when cloned alone; a setup with code brings the
+shared core as its own submodule ([ADR-0009](docs/adr/ADR-0009-shared-core-repository.md)), today only
+dagster-clickhouse. Submodules use their canonical `dataengy` GitHub remotes so they initialise correctly from
+a fresh clone. The column "Target" says what a repository is for; what of it exists is in the
+[overview](docs/architecture/overview.md#what-exists-today).
 
-| Repository | Owner | Link type | Connected as | Local sibling clone | Purpose |
+| Repository | Owner | Link type | Connected as | Local sibling clone | Target |
 |---|---|---|---|---|---|
 | [olist-lakehouse](https://github.com/dataengy/olist-lakehouse) | dataengy | parent | — | `olist-lakehouse` | Local core, specs, documentation |
 | [olist-lakehouse-core](https://github.com/dataengy/olist-lakehouse-core) | dataengy | submodule | [`core`](core) | `../olist-lakehouse-core` | Shared core: ODCS contract of the raw tables, CSV check, dbt package with the core and mart models |

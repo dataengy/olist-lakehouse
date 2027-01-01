@@ -17,12 +17,12 @@
 ```mermaid
 erDiagram
     CUSTOMERS ||--o{ ORDERS : places
-    ORDERS ||--|{ ORDER_ITEMS : contains
+    ORDERS ||--o{ ORDER_ITEMS : contains
     ORDERS ||--o{ ORDER_PAYMENTS : "paid by"
     ORDERS ||--o{ ORDER_REVIEWS : "reviewed in"
     PRODUCTS ||--o{ ORDER_ITEMS : "sold as"
     SELLERS ||--o{ ORDER_ITEMS : fulfils
-    CATEGORY_TRANSLATION ||--o{ PRODUCTS : names
+    CATEGORY_TRANSLATION |o--o{ PRODUCTS : names
     GEOLOCATION }o..o{ CUSTOMERS : "zip code prefix"
     GEOLOCATION }o..o{ SELLERS : "zip code prefix"
     CUSTOMERS {
@@ -59,8 +59,8 @@ erDiagram
         decimal payment_value
     }
     ORDER_REVIEWS {
-        string review_id
-        string order_id FK
+        string review_id PK
+        string order_id PK
         int review_score
         string review_comment_title
         string review_comment_message
@@ -100,11 +100,11 @@ erDiagram
 | Таблица | Исходный файл | Зерно | Примечания |
 |---|---|---|---|
 | CUSTOMERS | `olist_customers_dataset.csv` | Одна строка на идентификатор покупателя уровня заказа | `customer_unique_id` обозначает человека во всех его заказах |
-| ORDERS | `olist_orders_dataset.csv` | Одна строка на заказ | Пять временных меток описывают жизнь заказа; на них строится воспроизведение событий ([вопрос 5](../OPEN-QUESTIONS.ru.md)) |
+| ORDERS | `olist_orders_dataset.csv` | Одна строка на заказ | У 775 из 99 441 заказа нет позиций; обещанный срок доставки — всегда полночь. Пять временных меток описывают жизнь заказа; на них строится воспроизведение событий ([вопрос 5](../OPEN-QUESTIONS.ru.md)) |
 | ORDER_ITEMS | `olist_order_items_dataset.csv` | Одна строка на позицию заказа | Цена и доставка по позиции |
 | ORDER_PAYMENTS | `olist_order_payments_dataset.csv` | Одна строка на платёж по заказу | Заказ может оплачиваться несколькими частями |
-| ORDER_REVIEWS | `olist_order_reviews_dataset.csv` | Одна строка на отзыв | Свободный текст с переводами строк внутри кавычек; ключ — `review_id` вместе с `order_id` |
-| PRODUCTS | `olist_products_dataset.csv` | Одна строка на товар | Названия категорий на португальском |
+| ORDER_REVIEWS | `olist_order_reviews_dataset.csv` | Одна строка на отзыв | Свободный текст с переводами строк внутри кавычек; ключ — `review_id` вместе с `order_id`, потому что 789 идентификаторов отзыва относятся к нескольким заказам |
+| PRODUCTS | `olist_products_dataset.csv` | Одна строка на товар | Названия категорий на португальском; у 610 товаров категории нет, у 13 она без перевода |
 | SELLERS | `olist_sellers_dataset.csv` | Одна строка на продавца | |
 | GEOLOCATION | `olist_geolocation_dataset.csv` | Много строк на префикс почтового индекса | Ключа нет; соединения по префиксу дают «многие ко многим» |
 | CATEGORY_TRANSLATION | `product_category_name_translation.csv` | Одна строка на категорию | С португальского на английский; в начале файла стоит BOM |
@@ -113,7 +113,8 @@ erDiagram
 
 Имена закреплены в [ADR-0009](../adr/ADR-0009-shared-core-repository.ru.md). Модели слоёв core и marts
 лежат в dbt-пакете [общего ядра](https://github.com/dataengy/olist-lakehouse-core); движок, который хранит
-слой, — дело сетапа. Топики событий — *план*.
+слой, — дело сетапа. Топики событий и
+семантический слой — *план*.
 
 ```mermaid
 flowchart LR

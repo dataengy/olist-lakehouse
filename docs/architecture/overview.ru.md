@@ -9,13 +9,13 @@
 
 ## Что уже есть
 
-На 2026-12-25, в ветках `main`:
+На 2027-01-01, в ветках `main`:
 
 | Часть | Есть | Нет |
 |---|---|---|
-| Общее ядро, `core/` | Контракт девяти сырых таблиц, сверка CSV, dbt-пакет с 8 представлениями `core_*` и 6 витринами, тесты на DuckDB | Определений метрик, контрактов витрин, тегов выпусков |
-| dagster-clickhouse | Пакетный путь: CSV в ClickHouse, dbt-пакет ядра, ассеты Dagster, `make run` | Redpanda, Spark с Iceberg, оценки семантической модели, BI |
-| gcp | Документация; первый код ещё не в `main` | Всего остального |
+| Общее ядро, `core/` | Контракт девяти сырых таблиц, сверка CSV, dbt-пакет с 8 представлениями `core_*` и 6 витринами, тесты на DuckDB | Определений метрик, контрактов витрин |
+| dagster-clickhouse | Пакетный путь: CSV в ClickHouse, dbt-пакет ядра, ассеты Dagster, `make run` | Ingest по спецификации 002 (код в ветке), Redpanda, Spark с Iceberg, оценки семантической модели, BI |
+| gcp | Документация; первый код в ветке, не в `main` | Всего остального |
 | yandex-cloud, databricks-fe, sqlmesh-kestra-starrocks, dbt2-gcp-duckdb | Документация | Всего остального |
 | Локальное ядро в родителе | Спецификации, документация, `scripts/docs_check.py` | Ни одного профиля |
 
@@ -60,8 +60,8 @@ flowchart LR
     ctr -.-> srv
 ```
 
-Путь — это цепочка возможностей. У каждой возможности одна технология в локальном ядре и может
-быть другая в сетапе. В таблице только то, что сказано в README; «не указано» значит, что README
+Путь — это цепочка возможностей. У каждой возможности в локальном ядре одна или несколько технологий,
+в сетапе может быть другая. В таблице только то, что сказано в README; «не указано» значит, что README
 об этом молчит и решать должна спецификация.
 
 | Возможность | Локальное ядро | dagster-clickhouse | yandex-cloud | gcp | databricks-fe | sqlmesh-kestra-starrocks | dbt2-gcp-duckdb |
@@ -69,11 +69,11 @@ flowchart LR
 | Брокер | Kafka, Redpanda | Redpanda (Kafka API) | Управляемая Kafka | Pub/Sub | Kafka, необязательно | не указано | не указано |
 | Оркестрация | Airflow с Cosmos, Dagster | Dagster | Airflow с Cosmos | Composer | не указано | Kestra | не указано |
 | Обработка и таблицы | Spark с Iceberg | Spark с Iceberg | Spark с Iceberg, Trino | BigQuery | Databricks; Iceberg необязательно | Iceberg; кто пишет, не указано | DuckDB |
-| Витрины | ClickHouse | ClickHouse | ClickHouse | ClickHouse Cloud | не указано | StarRocks | не указано |
-| Трансформации | dbt с dbt_project_evaluator | не указано | dbt через Cosmos | не указано | не указано | SQLMesh | dbt 2.0 |
+| Отдача данных (serving) | ClickHouse | ClickHouse | ClickHouse | ClickHouse Cloud | не указано | StarRocks | не указано |
+| Трансформации | dbt с dbt_project_evaluator | dbt-пакет ядра | dbt через Cosmos | dbt-пакет ядра | не указано | SQLMesh | dbt 2.0 |
 | Семантический слой | MetricFlow, Cube, обмен Ossie | оценка семантической модели | оценка семантического слоя | Looker / LookML | не указано | не указано | не указано |
 | BI | Metabase | не указано | Metabase | Looker | не указано | не указано | не указано |
-| Контракты данных | ODCS | не указано | не указано | не указано | не указано | не указано | не указано |
+| Контракты данных | ODCS | контракт ODCS ядра | не указано | не указано | не указано | не указано | не указано |
 
 Если сетап использует [общее ядро](https://github.com/dataengy/olist-lakehouse-core), две строки за него
 решает ядро: трансформации — это dbt-пакет ядра, а сырые таблицы следуют его контракту ODCS.

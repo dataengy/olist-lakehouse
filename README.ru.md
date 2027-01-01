@@ -22,13 +22,13 @@ flowchart TB
         dm["dbt package: core and marts"]
         sm["Metric definitions (planned)"]
     end
-    core --> lc["Local core<br/>Compose profiles in this repository"]
+    core --> lc["Local core (planned)<br/>Compose profiles in this repository"]
     core --> s1["setups/dagster-clickhouse"]
-    core --> s2["setups/yandex-cloud"]
-    core --> s3["setups/gcp"]
-    core --> s4["setups/databricks-fe"]
-    core --> s5["setups/sqlmesh-kestra-starrocks"]
-    core --> s6["setups/dbt2-gcp-duckdb"]
+    core -.-> s2["setups/yandex-cloud (planned)"]
+    core -.-> s3["setups/gcp (planned)"]
+    core -.-> s4["setups/databricks-fe (planned)"]
+    core -.-> s5["setups/sqlmesh-kestra-starrocks (planned)"]
+    core -.-> s6["setups/dbt2-gcp-duckdb (planned)"]
 ```
 
 Одно ядро — N сетапов: то, что не зависит от стека, описывается один раз; локальное ядро и каждый
@@ -75,11 +75,13 @@ flowchart LR
     dc -->|"submodule core"| core
 ```
 
-Каждый сетап — самостоятельный репозиторий и должен запускаться, будучи склонированным отдельно.
-Сабмодули ссылаются на канонические репозитории `dataengy` на GitHub, поэтому свежий клон
-инициализируется без дополнительных шагов.
+Каждый сетап — самостоятельный репозиторий и должен запускаться, будучи склонированным отдельно; сетап,
+в котором есть код, приносит общее ядро своим сабмодулем ([ADR-0009](docs/adr/ADR-0009-shared-core-repository.ru.md)),
+сейчас это только dagster-clickhouse. Сабмодули ссылаются на канонические репозитории `dataengy` на GitHub,
+поэтому свежий клон инициализируется без дополнительных шагов. Колонка «Цель» говорит, для чего нужен
+репозиторий; что из этого уже есть — в [обзоре](docs/architecture/overview.ru.md#что-уже-есть).
 
-| Репозиторий | Владелец | Тип связи | Как подключён | Локальный соседний клон | Назначение |
+| Репозиторий | Владелец | Тип связи | Как подключён | Локальный соседний клон | Цель |
 |---|---|---|---|---|---|
 | [olist-lakehouse](https://github.com/dataengy/olist-lakehouse) | dataengy | родитель | — | `olist-lakehouse` | Локальное ядро, спецификации, документация |
 | [olist-lakehouse-core](https://github.com/dataengy/olist-lakehouse-core) | dataengy | submodule | [`core`](core) | `../olist-lakehouse-core` | Общее ядро: контракт сырых таблиц в ODCS, сверка CSV, dbt-пакет с моделями слоёв core и marts |
