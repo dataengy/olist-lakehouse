@@ -11,8 +11,8 @@
 | Пункт | Содержание | Спецификация | Статус |
 |---|---|---|---|
 | Базовая линия | Процесс SDD, конституция, архитектура, представления C4, ADR, runbooks, документация EN/RU в родителе и четырёх сетапах | [000](../specs/000-docs-and-architecture/spec.ru.md) | in review (2026-12-25) |
-| Продолжение | Общее ядро и шесть сетапов в документации, ADR-0009 и ADR-0010, `scripts/docs_check.py` | [000](../specs/000-docs-and-architecture/spec.ru.md), T900 | in review (2026-12-25) |
-| Гигиена репозиториев | Remote у локальных клонов, правила игнорирования в сетапах; сам родитель на GitHub с pull request 1 | отложенные задачи [000](../specs/000-docs-and-architecture/tasks.md) | wip |
+| Продолжение | Общее ядро и шесть сетапов в документации, ADR-0009 и ADR-0010, `scripts/docs_check.py`; ревью восьми репозиториев | [000](../specs/000-docs-and-architecture/spec.ru.md), T070–T075 | in review (2027-01-01) |
+| Гигиена репозиториев | Правила игнорирования в пяти сетапах, просмотр схем на GitHub | отложенные задачи [000](../specs/000-docs-and-architecture/tasks.md) | wip |
 
 ## M1 — Локальное ядро: первый запускаемый профиль
 
@@ -36,7 +36,7 @@
 | Пункт | Содержание | Спецификация | Статус |
 |---|---|---|---|
 | dagster-clickhouse | Самостоятельное развёртывание Dagster; пакетный путь работает | `dagster-clickhouse/001` | wip |
-| dagster-clickhouse: ingest | Postgres как источник, пакетная загрузка и захват изменений (CDC) в ClickHouse | `dagster-clickhouse/002` | todo |
+| dagster-clickhouse: ingest | Postgres как источник, пакетная загрузка и захват изменений (CDC) в ClickHouse | `dagster-clickhouse/002` | wip |
 | yandex-cloud | Самостоятельное развёртывание в Yandex Cloud | `yandex-cloud/001` | todo |
 | gcp | Самостоятельное развёртывание в GCP; первый код ещё не в `main` | `gcp/001` | wip |
 | databricks-fe | Сетап на Databricks Free Edition | `databricks-fe/001` | todo |

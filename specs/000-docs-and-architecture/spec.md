@@ -101,22 +101,22 @@ and draft spec, so that the setup repository is understandable when cloned alone
 ## Out of scope
 
 - Any implementation: code, Compose files, Terraform, `Makefile`, `Justfile`, CI.
-- Creating or changing GitHub repositories, pushing branches.
+- Creating or changing GitHub repositories. Branches are pushed only after the owner confirms.
 - Repository hygiene found by the review; it is listed as deferred tasks in [tasks.md](tasks.md).
-- The design of the shared core module ([question 1](../../docs/OPEN-QUESTIONS.md)); it is designed separately.
+- The design of the shared core; it has its own record, [ADR-0009](../../docs/adr/ADR-0009-shared-core-repository.md), and its own spec, `core/001`.
 
 ## Open questions
 
-All rows of [`docs/OPEN-QUESTIONS.md`](../../docs/OPEN-QUESTIONS.md) were raised while writing this
+The rows of [`docs/OPEN-QUESTIONS.md`](../../docs/OPEN-QUESTIONS.md) were raised while writing and reviewing this
 baseline. None of them blocks it: each affected document names the question instead of guessing.
 
 ## Done when
 
 - [x] Every paired Markdown file has a `.ru.md` twin and a switcher at the top and at the end (script check).
 - [x] Every relative link in the Markdown files resolves to an existing file (script check).
-- [x] `git config -f .gitmodules --list` parses and `git submodule status` lists the four setups.
+- [x] `git config -f .gitmodules --list` parses and lists the shared core and the six setups.
 - [x] Every task in [tasks.md](tasks.md) is checked or explicitly deferred.
-- [ ] The Mermaid diagrams render. Syntax checked on 2026-12-25: the Mermaid 12.4.1 parser accepts every diagram. Rendering on GitHub is not verified; check after the push.
+- [ ] The Mermaid diagrams render. Syntax checked on 2027-01-01: the Mermaid parser accepts every diagram. Rendering on GitHub is not verified.
 - [ ] The owner accepts the constitution and the ADR statuses.
 
 **EN** | [RU](spec.ru.md)

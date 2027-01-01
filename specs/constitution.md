@@ -3,7 +3,7 @@
 # Constitution
 
 - Status: draft, written on 2026-12-25 from the README and the owner's working rules; the owner reviews it together with [spec 000](000-docs-and-architecture/spec.md)
-- Applies to: this repository and every setup repository under [`setups/`](../setups)
+- Applies to: this repository, the shared core in [`core/`](../core) and every setup repository under [`setups/`](../setups)
 
 Every spec and every plan is checked against these principles. A plan that breaks one says so
 openly and explains why. Changing a principle takes an ADR.

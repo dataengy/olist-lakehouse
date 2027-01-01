@@ -5,7 +5,7 @@
 Nothing is built in this repository without a specification. A spec says what is needed and why,
 a plan says how, tasks say in which steps. Code, Compose files and infrastructure follow an
 approved spec, never the other way round ([ADR-0008](../docs/adr/ADR-0008-spec-driven-development.md)).
-The same cycle applies inside every setup repository under [`setups/`](../setups).
+The same cycle applies inside the shared core in [`core/`](../core) and every setup repository under [`setups/`](../setups).
 
 ## Cycle
 

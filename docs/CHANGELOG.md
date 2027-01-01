@@ -4,6 +4,19 @@
 
 One entry per finished spec, newest first.
 
+## 000 — Review of the eight repositories (2027-01-01, in review)
+
+- **Shared core, `core/001`:** an order delivered on the promised day no longer counts as late: 6,535 late orders instead
+  of 7,827 in the published files. The test of a composite key fails on a missing value; an empty CSV gives a clear error.
+- [ADR-0010](adr/ADR-0010-kestra-and-sqlmesh.md): SQLMesh 0.237.0 rejects a dbt project on StarRocks; three options for the owner.
+- [ADR-0005](adr/ADR-0005-semantic-layer-and-bi.md): MetricFlow supports ClickHouse experimentally, a copy of the marts is not needed.
+- [Questions](OPEN-QUESTIONS.md) 7, 9, 10, 11, 13, 15 and 16 are narrowed; 17 (contracts of the marts) and 18 (raw tables of dagster-clickhouse) are new.
+- `scripts/docs_check.py`: a spec in progress may have open tasks; links to ignored files, other repositories and wrong case are found.
+- [Submodules runbook](runbooks/submodules.md): with a local clone as `origin` a push does not reach GitHub; safe commands and the way back.
+- Diagrams and the data model agree with each other and with the published files.
+- **Checked:** 8 tests of the script, 4 of the core, the core on the full dataset on DuckDB (38 of 38). **Not checked:** the core change
+  on ClickHouse and BigQuery, anything in a cloud, how the diagrams look on GitHub.
+
 ## 000 — Follow-up: shared core, six setups, documentation check (2026-12-25, in review)
 
 - [ADR-0009](adr/ADR-0009-shared-core-repository.md), accepted: the shared core is the repository
@@ -17,7 +30,7 @@ One entry per finished spec, newest first.
   draft spec 002 for the ingest. Architecture, runbook and draft spec for the two new setups.
 - **Checked:** the tests of the core (4) and of dagster-clickhouse (2) pass. The full load into ClickHouse was
   **not repeated** for this entry; the code of gcp was never run on GCP.
-- **Out of order:** the code of the core and of dagster-clickhouse came before its specs.
+- **Out of order:** the code of the core, of dagster-clickhouse and of gcp (on a branch) came before its specs.
 
 ## 000 — Documentation and architecture baseline (2026-12-25, in review)
 

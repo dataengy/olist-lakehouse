@@ -4,7 +4,7 @@
 
 - Status: accepted for the technologies; catalog and storage are open
 - Date: 2026-12-25 (records the README)
-- Later: the layer names are fixed by [ADR-0009](ADR-0009-shared-core-repository.md); the text counts the four setups that existed when it was written
+- Later: the layer names are fixed by [ADR-0009](ADR-0009-shared-core-repository.md); the text counts the four setups that existed when it was written. dagster-clickhouse keeps its raw tables in ClickHouse so far: [question 18](../OPEN-QUESTIONS.md)
 
 ## Context
 

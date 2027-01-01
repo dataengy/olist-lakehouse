@@ -4,6 +4,7 @@
 
 - Status: accepted
 - Date: 2026-12-25
+- Later: the cycle also applies in the shared core, which appeared with [ADR-0009](ADR-0009-shared-core-repository.md)
 
 ## Context
 
