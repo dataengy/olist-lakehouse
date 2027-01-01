@@ -20,6 +20,7 @@ Architecture Decision Records: контекст, решение, последс�
 | [0008](ADR-0008-spec-driven-development.ru.md) | Spec-Driven Development | accepted |
 | [0009](ADR-0009-shared-core-repository.ru.md) | Общее ядро — отдельный репозиторий, подключённый сабмодулем `core/`; слои raw, core, marts | accepted |
 | [0010](ADR-0010-kestra-and-sqlmesh.ru.md) | Kestra и SQLMesh в одном сетапе | proposed |
+| [0011](ADR-0011-three-more-setups.ru.md) | Ещё три сетапа: aws, azure-dbx, iceberg-trino-local | proposed |
 
 Формат записи: `Статус`, `Дата`, `Контекст`, `Решение`, `Последствия` и, где это полезно,
 `Рассмотренные альтернативы` и `Открытые пункты`. Имя файла: `ADR-NNNN-short-slug.md`, двойник —

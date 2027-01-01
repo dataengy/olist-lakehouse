@@ -4,12 +4,26 @@
 
 One entry per finished spec, newest first.
 
+## 000 — Second review and three more setups (2027-01-01, in review)
+
+- [ADR-0011](adr/ADR-0011-three-more-setups.md), proposed: three more setups, aws, azure-dbx and iceberg-trino-local. Each is a local repository
+  with a draft spec 001, an architecture page with a table of what runs on macOS, and a runbook stub. No code, not on GitHub.
+- [Questions](OPEN-QUESTIONS.md) 19 to 22 are new: pins of the core, the overlap of iceberg-trino-local with the local core,
+  the engines the core is proven on, azure-dbx next to databricks-fe.
+- **Shared core, `core/001`:** the parts of composite keys are tested for missing values; the README says how coordinates
+  are typed in the contract and when ClickHouse was last run.
+- databricks-fe and dbt2-gcp-duckdb cite what parent questions 11 and 16 found on 2027-01-01.
+- [ADR-0002](adr/ADR-0002-compose-profiles-and-make-run.md) notes that its count of repositories is the one of its date.
+- **Checked:** the documentation check in the parent, the core and the five changed or new setup repositories; 4 tests of the
+  core; all Mermaid blocks of the three new repositories parse. **Not checked:** anything in AWS, Azure or Databricks, any
+  container of the local setup, the core on Trino, Athena or Databricks SQL, how the diagrams look on GitHub.
+
 ## 000 — Review of the eight repositories (2027-01-01, in review)
 
 - **Shared core, `core/001`:** an order delivered on the promised day no longer counts as late: 6,535 late orders instead
   of 7,827 in the published files. The test of a composite key fails on a missing value; an empty CSV gives a clear error.
 - [ADR-0010](adr/ADR-0010-kestra-and-sqlmesh.md): SQLMesh 0.237.0 rejects a dbt project on StarRocks; three options for the owner.
-- [ADR-0005](adr/ADR-0005-semantic-layer-and-bi.md): MetricFlow supports ClickHouse experimentally, a copy of the marts is not needed.
+- [ADR-0005](adr/ADR-0005-semantic-layer-and-bi.md): MetricFlow documents experimental support of ClickHouse, so a copy of the marts may not be needed: *not verified*, nothing was run.
 - [Questions](OPEN-QUESTIONS.md) 7, 9, 10, 11, 13, 15 and 16 are narrowed; 17 (contracts of the marts) and 18 (raw tables of dagster-clickhouse) are new.
 - `scripts/docs_check.py`: a spec in progress may have open tasks; links to ignored files, other repositories and wrong case are found.
 - [Submodules runbook](runbooks/submodules.md): with a local clone as `origin` a push does not reach GitHub; safe commands and the way back.

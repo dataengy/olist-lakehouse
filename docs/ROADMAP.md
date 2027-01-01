@@ -42,5 +42,8 @@ confirms it ([question 10](OPEN-QUESTIONS.md)).
 | databricks-fe | Databricks Free Edition setup | `databricks-fe/001` | todo |
 | sqlmesh-kestra-starrocks | Kestra, SQLMesh and StarRocks over Iceberg ([ADR-0010](adr/ADR-0010-kestra-and-sqlmesh.md), proposed) | `sqlmesh-kestra-starrocks/001` | todo |
 | dbt2-gcp-duckdb | dbt 2.0 and DuckDB on GCP | `dbt2-gcp-duckdb/001` | todo |
+| aws | AWS: S3 Tables or Iceberg on S3, Glue catalog, Athena or Spark; the repository is local only ([ADR-0011](adr/ADR-0011-three-more-setups.md), proposed) | `aws/001` | todo |
+| azure-dbx | Azure Databricks with Unity Catalog over ADLS Gen2; the repository is local only ([ADR-0011](adr/ADR-0011-three-more-setups.md), proposed) | `azure-dbx/001` | todo |
+| iceberg-trino-local | Iceberg with a REST catalog and Trino on a laptop; the repository is local only ([ADR-0011](adr/ADR-0011-three-more-setups.md), proposed) | `iceberg-trino-local/001` | todo |
 
 **EN** | [RU](ROADMAP.ru.md)
