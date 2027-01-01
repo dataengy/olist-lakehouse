@@ -34,6 +34,10 @@ class DocsCheck(unittest.TestCase):
         self.write("a.ru.md", RU % (DIAGRAM + "\n\n[сюда](#заголовок)"))
         self.assertEqual(self.errors(), "")
 
+    def test_plugin_files_need_no_twin_but_their_links_are_checked(self):
+        self.write(".ai/plugin/skills/x/SKILL.md", "no twin, [gone](gone.md)")
+        self.assertEqual(self.errors(), ".ai/plugin/skills/x/SKILL.md: broken link gone.md")
+
     def test_ignored_files_are_skipped(self):
         self.write(".gitignore", "vendor/\n")
         self.write("vendor/x.md", "no twin")
