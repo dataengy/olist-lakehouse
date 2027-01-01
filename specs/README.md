@@ -42,7 +42,7 @@ Templates: [`_templates/spec.md`](_templates/spec.md), [`_templates/plan.md`](_t
    a replaced spec becomes `superseded`. Only the owner approves a spec and accepts the result.
 3. Anything unknown is written as `[NEEDS CLARIFICATION: question]` in the spec and gets a row in
    [`docs/OPEN-QUESTIONS.md`](../docs/OPEN-QUESTIONS.md). A spec is approved only when every marker
-   is resolved or has a recorded default.
+   is resolved, has a recorded default or is explicitly assigned to the plan.
 4. `plan.md` is written only for an approved spec and starts with a constitution check.
    A technology decision that outlives the feature becomes an ADR.
 5. `tasks.md` lists tasks as `- [ ] T001 …`; `[P]` marks tasks that may run in parallel. A task

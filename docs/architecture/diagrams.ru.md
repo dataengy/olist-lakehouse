@@ -186,7 +186,7 @@ flowchart TD
     d -->|no| c
     d -->|yes| e["in the parent: check out the<br/>merged commit in setups/NAME"]
     e --> f["stage setups/NAME on a parent branch"]
-    f --> g["commit: chore(setups): bump NAME"]
+    f --> g["commit: chore(000): bump NAME"]
     g --> h["parent pull request"]
     h --> i(["pin updated"])
 ```

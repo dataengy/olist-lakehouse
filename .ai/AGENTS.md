@@ -28,7 +28,7 @@ The shared core in [`core/`](/core) and the setup repositories under [`setups/`]
 5. **Decisions** that outlive a feature are ADRs in [`docs/adr/`](/docs/adr/README.md). Numbers are
    never reused; an accepted ADR is superseded, not rewritten.
 6. **Submodules.** The core and each setup are their own repositories: commit and push there first, then
-   bump the pin in every consumer ([runbook](/docs/runbooks/submodules.md)). Never point `.gitmodules` at local clones.
+   bump the pin in each consumer that is ready ([runbook](/docs/runbooks/submodules.md)). Never point `.gitmodules` at local clones.
 7. **Configuration** comes from `.env` files only, without defaults in code. Secrets and data are never committed.
 8. **Git.** Feature branches, Conventional Commits with the spec number as the scope
    (`feat(001): …`), `main` only through a pull request.
