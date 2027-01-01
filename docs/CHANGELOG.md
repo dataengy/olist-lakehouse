@@ -4,6 +4,18 @@
 
 One entry per finished spec, newest first.
 
+## 002 — Agent tooling for every repository (2027-01-01, in review)
+
+- [Spec 002](../specs/002-agent-tooling/spec.md) and [ADR-0012](adr/ADR-0012-agent-plugin.md), proposed: one Claude Code plugin in `.ai/plugin/` with three skills,
+  two read-only subagents and two hooks. Every repository has its own `.ai/AGENTS.md` and offers the plugin together with Superpowers and Ponytail.
+- Commits of the first review that had stayed on one machine are pushed: eight commits in seven repositories, as draft pull requests.
+  The entry "Review of the eight repositories" below described them before they were on GitHub.
+- **Shared core, `core/001`:** run on ClickHouse 25.8 with the full dataset: 38 of 38 dbt steps. Only `fct_orders.is_delivered_late` changes its values.
+  The separate tests of key parts from the second review are gone: the test of a composite key covers them.
+- **gcp:** `teardown` also removes what `deploy` put into Composer; `load_raw` has a test.
+- **Checked:** the tests of the hooks, of the documentation check, of the core, of gcp and of dagster-clickhouse; both hooks in a real
+  session of Claude Code. **Not checked:** the installation of the plugin from `main`, anything on Google Cloud, the core with Postgres and CDC.
+
 ## 000 — Second review and three more setups (2027-01-01, in review)
 
 - [ADR-0011](adr/ADR-0011-three-more-setups.md), proposed: three more setups, aws, azure-dbx and iceberg-trino-local. Each is a private repository
