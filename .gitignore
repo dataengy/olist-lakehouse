@@ -2,9 +2,10 @@
 .idea/
 .DS_Store
 
-# Agent runtime folders; only the pointer file is tracked
+# Agent runtime folders; only the pointer file and the shared settings are tracked
 .claude/*
 !.claude/CLAUDE.md
+!.claude/settings.json
 
 # Settings and secrets: only the template is tracked
 .env

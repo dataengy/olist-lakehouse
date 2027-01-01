@@ -61,6 +61,7 @@ Templates: [`_templates/spec.md`](_templates/spec.md), [`_templates/plan.md`](_t
 |---|---|---|
 | 000 | [Documentation and architecture baseline](000-docs-and-architecture/spec.md) | in review |
 | 001 | [Local core profiles](001-local-core-profiles/spec.md) | draft |
+| 002 | [Agent tooling for every repository](002-agent-tooling/spec.md) | in review |
 
 The [shared core](https://github.com/dataengy/olist-lakehouse-core) has `specs/001-shared-core/spec.md`, referenced as `core/001`.
 Setup repositories keep their own specs; each has a draft `specs/001-<setup>-deployment/spec.md`:

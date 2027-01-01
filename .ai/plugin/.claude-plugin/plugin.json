@@ -1,0 +1,5 @@
+{
+  "name": "olist",
+  "description": "Way of working of the Olist Lakehouse repositories: specs first, Superpowers, Ponytail, and a guard against unpushed work",
+  "author": { "name": "dataengy", "url": "https://github.com/dataengy" }
+}

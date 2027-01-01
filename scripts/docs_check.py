@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ENGLISH_ONLY = {"plan.md", "tasks.md", "CLAUDE.md"}
+PLUGIN = ".ai/plugin/"  # skills and subagents are English only too
 TEMPLATES = "_templates"
 
 FENCE = re.compile(r"```.*?```|~~~.*?~~~", re.S)
@@ -105,7 +106,7 @@ def check(root):
             count += 1
             text = path.read_text(encoding="utf-8")
             found = link_errors(repo, known, path, text)
-            if path.name not in ENGLISH_ONLY:
+            if path.name not in ENGLISH_ONLY and not path.relative_to(repo).as_posix().startswith(PLUGIN):
                 found += twin_errors(path, text)
             spec = path.with_name("spec.md")
             if path.name == "tasks.md" and spec.exists() and FINISHED.search(spec.read_text(encoding="utf-8")):

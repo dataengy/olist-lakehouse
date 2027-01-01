@@ -21,6 +21,7 @@ down what the README already states; the owner confirms their statuses with
 | [0009](ADR-0009-shared-core-repository.md) | The shared core is its own repository, consumed as the submodule `core/`; layers raw, core, marts | accepted |
 | [0010](ADR-0010-kestra-and-sqlmesh.md) | Kestra and SQLMesh in one setup | proposed |
 | [0011](ADR-0011-three-more-setups.md) | Three more setups: aws, azure-dbx, iceberg-trino-local | proposed |
+| [0012](ADR-0012-agent-plugin.md) | Agent skills, hooks and subagents are one plugin in the parent | proposed |
 
 Format of a record: `Status`, `Date`, `Context`, `Decision`, `Consequences`, and where it helps
 `Alternatives considered` and `Open points`. File name: `ADR-NNNN-short-slug.md` with a twin

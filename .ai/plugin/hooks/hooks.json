@@ -1,0 +1,33 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/stranded.py"],
+            "timeout": 30,
+            "statusMessage": "Looking for commits that no remote has"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/commit_gate.py"],
+            "timeout": 30,
+            "statusMessage": "Checking the documentation rules"
+          }
+        ]
+      }
+    ]
+  }
+}

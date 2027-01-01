@@ -1,0 +1,12 @@
+{
+  "name": "olist-lakehouse",
+  "description": "Agent tooling of the Olist Lakehouse repositories",
+  "owner": { "name": "dataengy", "url": "https://github.com/dataengy" },
+  "plugins": [
+    {
+      "name": "olist",
+      "source": "./.ai/plugin",
+      "description": "Specs first, Superpowers, Ponytail, and a guard against unpushed work"
+    }
+  ]
+}
