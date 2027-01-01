@@ -16,7 +16,7 @@ The shared core in [`core/`](/core) and the setup repositories under [`setups/`]
 
 1. **Spec first.** Do not write code, Compose files or infrastructure without an approved spec.
    If a request has no spec, write or extend `specs/NNN-slug/spec.md` and stop for the owner's approval.
-2. **Do not guess.** Write `[NEEDS CLARIFICATION: …]` in the spec and add a row to
+2. **Do not guess.** Write `[NEEDS CLARIFICATION: …]` in the spec; if it concerns more than one repository, add a row to
    [`docs/OPEN-QUESTIONS.md`](/docs/OPEN-QUESTIONS.md).
 3. **Two languages.** Every paired Markdown file (`README.md`, `docs/**`, `specs/README.md`, the
    constitution, every `spec.md`, this file) has a Russian twin `<name>.ru.md`, changed in the same

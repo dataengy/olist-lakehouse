@@ -70,7 +70,7 @@ flowchart LR
 | Оркестрация | Airflow с Cosmos, Dagster | Dagster | Airflow с Cosmos | Composer | не указано | Kestra | не указано |
 | Обработка и таблицы | Spark с Iceberg | Spark с Iceberg | Spark с Iceberg, Trino | BigQuery | Databricks; Iceberg необязательно | Iceberg; кто пишет, не указано | DuckDB |
 | Отдача данных (serving) | ClickHouse | ClickHouse | ClickHouse | ClickHouse Cloud | не указано | StarRocks | не указано |
-| Трансформации | dbt с dbt_project_evaluator | dbt-пакет ядра | dbt через Cosmos | dbt-пакет ядра | не указано | SQLMesh | dbt 2.0 |
+| Трансформации | dbt с dbt_project_evaluator | dbt-пакет ядра | dbt через Cosmos | dbt-пакет ядра | dbt-пакет ядра | SQLMesh или dbt: открыто | dbt 2.0 |
 | Семантический слой | MetricFlow, Cube, обмен Ossie | оценка семантической модели | оценка семантического слоя | Looker / LookML | не указано | не указано | не указано |
 | BI | Metabase | не указано | Metabase | Looker | не указано | не указано | не указано |
 | Контракты данных | ODCS | контракт ODCS ядра | не указано | не указано | не указано | не указано | не указано |

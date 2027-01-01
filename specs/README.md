@@ -40,8 +40,8 @@ Templates: [`_templates/spec.md`](_templates/spec.md), [`_templates/plan.md`](_t
    reused. A spec of another repository is referenced as `<setup>/NNN`, for example `gcp/001`.
 2. The status in the spec header moves `draft → approved → in progress → in review → done`;
    a replaced spec becomes `superseded`. Only the owner approves a spec and accepts the result.
-3. Anything unknown is written as `[NEEDS CLARIFICATION: question]` in the spec and gets a row in
-   [`docs/OPEN-QUESTIONS.md`](../docs/OPEN-QUESTIONS.md). A spec is approved only when every marker
+3. Anything unknown is written as `[NEEDS CLARIFICATION: question]` in the spec. A question that concerns more than
+   one repository also gets a row in [`docs/OPEN-QUESTIONS.md`](../docs/OPEN-QUESTIONS.md). A spec is approved only when every marker
    is resolved, has a recorded default or is explicitly assigned to the plan.
 4. `plan.md` is written only for an approved spec and starts with a constitution check.
    A technology decision that outlives the feature becomes an ADR.

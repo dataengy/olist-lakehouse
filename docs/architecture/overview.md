@@ -69,7 +69,7 @@ README is silent and a spec has to decide.
 | Orchestration | Airflow with Cosmos, Dagster | Dagster | Airflow with Cosmos | Composer | not stated | Kestra | not stated |
 | Processing and tables | Spark with Iceberg | Spark with Iceberg | Spark with Iceberg, Trino | BigQuery | Databricks; Iceberg optional | Iceberg; the writer is not stated | DuckDB |
 | Serving | ClickHouse | ClickHouse | ClickHouse | ClickHouse Cloud | not stated | StarRocks | not stated |
-| Transformation | dbt with dbt_project_evaluator | dbt package of the core | dbt through Cosmos | dbt package of the core | not stated | SQLMesh | dbt 2.0 |
+| Transformation | dbt with dbt_project_evaluator | dbt package of the core | dbt through Cosmos | dbt package of the core | dbt package of the core | SQLMesh or dbt: open | dbt 2.0 |
 | Semantic layer | MetricFlow, Cube, Ossie exchange | semantic model evaluation | semantic layer evaluation | Looker / LookML | not stated | not stated | not stated |
 | BI | Metabase | not stated | Metabase | Looker | not stated | not stated | not stated |
 | Data contracts | ODCS | ODCS contract of the core | not stated | not stated | not stated | not stated | not stated |
