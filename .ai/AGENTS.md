@@ -22,7 +22,7 @@ The shared core in [`core/`](/core) and the setup repositories under [`setups/`]
    constitution, every `spec.md`, this file) has a Russian twin `<name>.ru.md`, changed in the same
    commit, with an `EN | RU` switcher at the top and at the end. English only: `plan.md`,
    `tasks.md`, templates, [`.ai/CLAUDE.md`](/.ai/CLAUDE.md), `.claude/CLAUDE.md`. Before a commit run
-   `python3 scripts/docs_check.py`.
+   `python3 scripts/docs_check.py`; for a clone of the core or of a setup, give the path of the clone as the argument.
 4. **Diagrams** are Mermaid inside Markdown. Parts that are not built are marked *planned*.
    Labels stay English in both twins.
 5. **Decisions** that outlive a feature are ADRs in [`docs/adr/`](/docs/adr/README.md). Numbers are

@@ -4,6 +4,7 @@
 
 - Status: accepted
 - Date: 2026-12-25 (records the README)
+- Later: the text counts the five repositories that existed when it was written; the current list is in the [roadmap](../ROADMAP.md).
 
 ## Context
 
