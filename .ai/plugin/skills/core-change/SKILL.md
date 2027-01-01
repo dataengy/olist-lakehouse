@@ -10,7 +10,9 @@ proven when it has also run on ClickHouse through `olist-lakehouse-dagster-click
 
 ## Steps
 
-1. Work in the clone of `olist-lakehouse-core`, never inside `core/` of a setup.
+1. Work in the clone of `olist-lakehouse-core`, never inside `core/` of a setup. A new or changed column, table, test or
+   rule goes into `specs/001-shared-core/spec.md` and its Russian twin first, and the owner approves it: **REQUIRED**
+   `olist:sdd`. Only a bug against the approved spec skips this.
 2. Read "Rules of portable SQL" in the README of the core. Add a fixture row that fails without the change.
 3. `uv run pytest -q` in the core, then commit.
 4. Run the same commit on ClickHouse with the full dataset. It takes a few minutes, uses its own container and temporary
@@ -25,7 +27,8 @@ proven when it has also run on ClickHouse through `olist-lakehouse-dagster-click
    to have the numbers before the change.
 5. Write in the pull request which columns change their values and by how much, or that none do. This is what a setup
    has to expect when it moves its pin.
-6. Push. The owner merges the core and tags it; only then each setup moves its pin, with its own run.
+6. Push and open a draft pull request. The owner merges it; only then each setup moves its pin to the merged commit, with its
+   own run. Pins are commits, not tags, until question 19 in `docs/OPEN-QUESTIONS.md` of the parent is decided.
 
 ## Common mistakes
 
