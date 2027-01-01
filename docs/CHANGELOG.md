@@ -6,8 +6,8 @@ One entry per finished spec, newest first.
 
 ## 000 — Second review and three more setups (2027-01-01, in review)
 
-- [ADR-0011](adr/ADR-0011-three-more-setups.md), proposed: three more setups, aws, azure-dbx and iceberg-trino-local. Each is a local repository
-  with a draft spec 001, an architecture page with a table of what runs on macOS, and a runbook stub. No code, not on GitHub.
+- [ADR-0011](adr/ADR-0011-three-more-setups.md), proposed: three more setups, aws, azure-dbx and iceberg-trino-local. Each is a private repository
+  with a draft spec 001, an architecture page with a table of what runs on macOS, and a runbook stub. No code, not a submodule yet.
 - [Questions](OPEN-QUESTIONS.md) 19 to 22 are new: pins of the core, the overlap of iceberg-trino-local with the local core,
   the engines the core is proven on, azure-dbx next to databricks-fe.
 - **Shared core, `core/001`:** the parts of composite keys are tested for missing values; the README says how coordinates

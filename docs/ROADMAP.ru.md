@@ -42,8 +42,8 @@
 | databricks-fe | Сетап на Databricks Free Edition | `databricks-fe/001` | todo |
 | sqlmesh-kestra-starrocks | Kestra, SQLMesh и StarRocks поверх Iceberg ([ADR-0010](adr/ADR-0010-kestra-and-sqlmesh.ru.md), предложение) | `sqlmesh-kestra-starrocks/001` | todo |
 | dbt2-gcp-duckdb | dbt 2.0 и DuckDB в GCP | `dbt2-gcp-duckdb/001` | todo |
-| aws | AWS: S3 Tables или Iceberg в S3, каталог Glue, Athena или Spark; репозиторий пока только локальный ([ADR-0011](adr/ADR-0011-three-more-setups.ru.md), proposed) | `aws/001` | todo |
-| azure-dbx | Azure Databricks с Unity Catalog поверх ADLS Gen2; репозиторий пока только локальный ([ADR-0011](adr/ADR-0011-three-more-setups.ru.md), proposed) | `azure-dbx/001` | todo |
-| iceberg-trino-local | Iceberg с REST-каталогом и Trino на ноутбуке; репозиторий пока только локальный ([ADR-0011](adr/ADR-0011-three-more-setups.ru.md), proposed) | `iceberg-trino-local/001` | todo |
+| aws | AWS: S3 Tables или Iceberg в S3, каталог Glue, Athena или Spark; репозиторий пока приватный ([ADR-0011](adr/ADR-0011-three-more-setups.ru.md), proposed) | `aws/001` | todo |
+| azure-dbx | Azure Databricks с Unity Catalog поверх ADLS Gen2; репозиторий пока приватный ([ADR-0011](adr/ADR-0011-three-more-setups.ru.md), proposed) | `azure-dbx/001` | todo |
+| iceberg-trino-local | Iceberg с REST-каталогом и Trino на ноутбуке; репозиторий пока приватный ([ADR-0011](adr/ADR-0011-three-more-setups.ru.md), proposed) | `iceberg-trino-local/001` | todo |
 
 [EN](ROADMAP.md) | **RU**

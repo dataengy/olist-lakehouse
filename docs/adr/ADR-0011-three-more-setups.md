@@ -10,8 +10,8 @@
 The project has six setups ([ADR-0001](ADR-0001-parent-repo-and-setup-submodules.md),
 [ADR-0009](ADR-0009-shared-core-repository.md)). On 2027-01-01 the owner asked for three more: AWS with its current
 managed lakehouse services, Azure Databricks, and a stack of Iceberg and Trino that runs on a laptop alone. Each one
-exists as a local repository with a draft spec 001, an architecture page and a runbook stub. None is on GitHub, none
-is a submodule, nothing is deployable.
+exists as a private GitHub repository with a draft spec 001, an architecture page and a runbook stub. None is a
+submodule, nothing is deployable.
 
 What the vendors document (read on 2027-01-01, nothing was run):
 
@@ -45,7 +45,8 @@ What the vendors document (read on 2027-01-01, nothing was run):
 - A departure from [ADR-0003](ADR-0003-lakehouse-stack.md) (Trino, Athena or Databricks SQL in place of Spark and
   ClickHouse, Delta in place of Iceberg) stays an open question in the spec of that setup until the owner decides.
   This record does not change ADR-0003.
-- `.gitmodules`, the README and the words "six setups" in the parent change only when the repositories exist on GitHub.
+- `.gitmodules`, the README and the words "six setups" in the parent change only when the repositories are public:
+  a clean clone of the public parent cannot fetch a private submodule.
 
 ## Consequences
 
@@ -61,9 +62,9 @@ What the vendors document (read on 2027-01-01, nothing was run):
 
 - [Questions 20, 21 and 22](../OPEN-QUESTIONS.md), and the open questions in the three specs (aws 10, azure-dbx 8,
   iceberg-trino-local 10).
-- The three repositories are local only: no GitHub repository, no push, no pull request yet.
+- When the three repositories become public; they are private while the specs are drafts.
 - Which AWS emulator, which local object store, Delta or Iceberg on Databricks: *not decided*, see the specs.
 
-The record becomes `accepted` when the owner has approved the three specs and the repositories exist on GitHub.
+The record becomes `accepted` when the owner has approved the three specs and the repositories are public.
 
 **EN** | [RU](ADR-0011-three-more-setups.ru.md)
